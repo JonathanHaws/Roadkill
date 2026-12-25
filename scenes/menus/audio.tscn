@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cxj1b5hwf20vr"]
+
+[ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="1_1tatn"]
+[ext_resource type="Script" uid="uid://b3ivfa4dsw0qi" path="res://scripts/menu/volume_adjustment.gd" id="1_rc61o"]
+[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="1_xd8qu"]
+
+[node name="Audio" type="VBoxContainer" unique_id=437949584]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 84.0
+offset_bottom = 46.0
+script = ExtResource("1_xd8qu")
+
+[node name="Master" type="HBoxContainer" parent="." unique_id=395796470]
+layout_mode = 2
+
+[node name="Music" type="Label" parent="Master" unique_id=2026768369]
+layout_mode = 2
+text = "Master"
+
+[node name="HSlider" type="HSlider" parent="Master" unique_id=888830198]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+step = 10.0
+value = 100.0
+script = ExtResource("1_rc61o")
+bus_name = "Master"
+
+[node name="Music" type="HBoxContainer" parent="." unique_id=2011188986]
+layout_mode = 2
+alignment = 1
+
+[node name="Music" type="Label" parent="Music" unique_id=176578221]
+layout_mode = 2
+text = "Music"
+
+[node name="HSlider" type="HSlider" parent="Music" unique_id=1413010204]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+step = 10.0
+value = 100.0
+script = ExtResource("1_rc61o")
+bus_name = "Music"
+
+[node name="SFX" type="HBoxContainer" parent="." unique_id=794873143]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="SFX" unique_id=1450107047]
+layout_mode = 2
+text = "SFX"
+
+[node name="HSlider" type="HSlider" parent="SFX" unique_id=856648562]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+step = 10.0
+value = 100.0
+script = ExtResource("1_rc61o")
+bus_name = "SFX"
+
+[node name="Back" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("node_to_replace")]
+layout_mode = 2
+text = "Back"
+script = ExtResource("1_1tatn")
+scene_file = "uid://egotfpr3iwm"
+node_to_replace = NodePath("..")

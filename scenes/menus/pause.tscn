@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dp5nqqt0ftjlc"]
+
+[ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="1_ino5w"]
+[ext_resource type="Script" uid="uid://c0o1jlbtq7wfy" path="res://scripts/menu/pause/toggle.gd" id="1_q52mi"]
+[ext_resource type="PackedScene" uid="uid://egotfpr3iwm" path="res://scenes/menus/main.tscn" id="2_ino5w"]
+
+[node name="Pause" type="ColorRect" unique_id=1963634754]
+process_mode = 3
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_ino5w")
+color = Color(0.047058824, 0.047058824, 0.047058824, 0.74509805)
+script = ExtResource("1_q52mi")
+
+[node name="Main" parent="." unique_id=437949584 instance=ExtResource("2_ino5w")]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 78.0
+offset_bottom = 40.0

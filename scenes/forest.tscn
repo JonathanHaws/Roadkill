@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ca5651pikyv37"]
+
+[ext_resource type="PackedScene" uid="uid://ba5ny306y4gbj" path="res://models/forest.glb" id="1_xijx7"]
+[ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
+
+[sub_resource type="Environment" id="Environment_hmjiv"]
+fog_enabled = true
+fog_mode = 1
+fog_density = 1.0
+fog_depth_curve = 0.7071067
+
+[node name="Node3D" type="Node3D" unique_id=1117837356]
+
+[node name="Pause" parent="." unique_id=1963634754 instance=ExtResource("2_bgcxa")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155551030]
+environment = SubResource("Environment_hmjiv")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1655704193]
+transform = Transform3D(0.22069687, 0.28453413, -0.9329165, 0, 0.9565015, 0.29172742, 0.97534245, -0.06438333, 0.21109688, -4.950019, 3.197315, 0.28194165)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1723685792]
+transform = Transform3D(0.9026462, -4.571362e-08, 0.4303835, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.46944898, 0, 4.848508, -1.4210855e-14)
+
+[node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045538306, 0, 0.08091688)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1629680330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79602385, 5.0200095, 0)
+light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
+light_energy = 6.18
+omni_range = 11.215125

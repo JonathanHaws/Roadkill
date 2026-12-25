@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://do1pgsuwrmfho"]
+
+[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="1_ijnht"]
+[ext_resource type="Script" uid="uid://cr8b5cjkxlwme" path="res://scripts/menu/video/resolution.gd" id="1_mwgru"]
+[ext_resource type="Script" uid="uid://ewed1q5g7x5t" path="res://scripts/menu/video/window_mode.gd" id="2_ijnht"]
+[ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="2_v0341"]
+
+[node name="Video" type="VBoxContainer" unique_id=437949584]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 84.0
+offset_bottom = 46.0
+script = ExtResource("1_ijnht")
+
+[node name="Resolution" type="HBoxContainer" parent="." unique_id=2019139403 node_paths=PackedStringArray("increase_button", "decrease_button", "resolution_label")]
+layout_mode = 2
+script = ExtResource("1_mwgru")
+increase_button = NodePath("Increase")
+decrease_button = NodePath("Lower")
+resolution_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="Resolution" unique_id=1638646077]
+layout_mode = 2
+text = "Resolution"
+
+[node name="Increase" type="Button" parent="Resolution" unique_id=729654274]
+layout_mode = 2
+text = "+"
+
+[node name="Lower" type="Button" parent="Resolution" unique_id=2009884374]
+layout_mode = 2
+text = "-"
+
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1913568032]
+layout_mode = 2
+selected = 2
+item_count = 3
+popup/item_0/text = "Fullscreen"
+popup/item_0/id = 0
+popup/item_1/text = "Windowed"
+popup/item_1/id = 2
+popup/item_2/text = "Borderless"
+popup/item_2/id = 1
+script = ExtResource("2_ijnht")
+
+[node name="Back" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("node_to_replace")]
+layout_mode = 2
+text = "Back"
+script = ExtResource("2_v0341")
+scene_file = "uid://egotfpr3iwm"
+node_to_replace = NodePath("..")

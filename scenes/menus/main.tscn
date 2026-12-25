@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://egotfpr3iwm"]
+
+[ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="1_ino5w"]
+[ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="1_iohl6"]
+[ext_resource type="Script" uid="uid://be6v6ohopx5aa" path="res://scripts/menu/pause/quit.gd" id="2_q52mi"]
+[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="2_wxdxv"]
+
+[node name="Main" type="VBoxContainer" unique_id=437949584]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 84.0
+offset_bottom = 46.0
+theme = ExtResource("1_ino5w")
+script = ExtResource("2_wxdxv")
+
+[node name="Label" type="Label" parent="." unique_id=542073310]
+layout_mode = 2
+text = "ROADKILL"
+
+[node name="Video" type="Button" parent="." unique_id=622548315 node_paths=PackedStringArray("node_to_replace")]
+layout_mode = 2
+text = "Video"
+script = ExtResource("1_iohl6")
+scene_file = "uid://do1pgsuwrmfho"
+node_to_replace = NodePath("..")
+
+[node name="Audio" type="Button" parent="." unique_id=1327245846 node_paths=PackedStringArray("node_to_replace")]
+layout_mode = 2
+text = "Audio"
+script = ExtResource("1_iohl6")
+scene_file = "uid://cxj1b5hwf20vr"
+node_to_replace = NodePath("..")
+
+[node name="Credits" type="Button" parent="." unique_id=2045697500 node_paths=PackedStringArray("node_to_replace")]
+layout_mode = 2
+text = "Credits"
+script = ExtResource("1_iohl6")
+scene_file = "uid://ch8h3sysbfbrb"
+node_to_replace = NodePath("..")
+
+[node name="Exit" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("button")]
+layout_mode = 2
+text = "Exit"
+script = ExtResource("2_q52mi")
+button = NodePath(".")
