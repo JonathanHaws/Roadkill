@@ -40,3 +40,10 @@ shape = SubResource("CapsuleShape3D_hmjiv")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1646818934]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7194824, 0)
 shape = SubResource("CapsuleShape3D_qhqgy")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1509854115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5305209, 1.5461936, 0)
+light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
+light_energy = 4.0
+light_specular = 0.0
+omni_range = 2.4949107

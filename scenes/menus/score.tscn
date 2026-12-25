@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dutxr4hj23kum"]
+
+[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="1_c0vhw"]
+[ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_20pcx"]
+[ext_resource type="Script" uid="uid://ddsakl6mkgqgc" path="res://scripts/menu/score.gd" id="3_c0vhw"]
+
+[node name="Score" type="HBoxContainer" unique_id=706848696]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.5
+offset_right = 44.5
+offset_bottom = 40.0
+grow_horizontal = 2
+alignment = 1
+script = ExtResource("1_c0vhw")
+
+[node name="Score" type="Label" parent="." unique_id=1613145930 groups=["score"]]
+layout_mode = 2
+theme = ExtResource("2_20pcx")
+text = "SCORE"
+horizontal_alignment = 1
+script = ExtResource("3_c0vhw")

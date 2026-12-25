@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://ca5651pikyv37"]
 
 [ext_resource type="PackedScene" uid="uid://ba5ny306y4gbj" path="res://models/forest.glb" id="1_xijx7"]
+[ext_resource type="Script" uid="uid://ddsakl6mkgqgc" path="res://scripts/menu/score.gd" id="2_0nboi"]
+[ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_3knxq"]
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
+[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="2_ercsu"]
 [ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
 [ext_resource type="AudioStream" uid="uid://cehn3xgyts8jy" path="res://audio/music/deer.mp3" id="3_bgcxa"]
 [ext_resource type="Script" uid="uid://cdsnbi1potm48" path="res://scripts/car/cars_spawner.gd" id="5_i1yi8"]
@@ -34,6 +37,24 @@ process_mode = 3
 stream = ExtResource("3_bgcxa")
 autoplay = true
 bus = &"Music"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1489015313]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.5
+offset_right = 44.5
+offset_bottom = 40.0
+grow_horizontal = 2
+alignment = 1
+script = ExtResource("2_ercsu")
+
+[node name="Score" type="Label" parent="HBoxContainer" unique_id=631667824 groups=["score"]]
+layout_mode = 2
+theme = ExtResource("2_3knxq")
+text = "SCORE"
+horizontal_alignment = 1
+script = ExtResource("2_0nboi")
 
 [node name="Pause" parent="." unique_id=1963634754 instance=ExtResource("2_bgcxa")]
 
