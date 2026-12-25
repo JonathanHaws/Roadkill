@@ -10,8 +10,8 @@ offset_bottom = 110.0
 [node name="Label" type="Label" parent="." unique_id=56932546]
 layout_mode = 2
 text = "Made For JumpyJam 2026
-Code - Nemo
-Music - Julia Makarenkova"
+Music - Julia Makarenkova
+Code - Nemo / Art"
 script = ExtResource("1_iiqlc")
 
 [node name="Back" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("node_to_replace")]

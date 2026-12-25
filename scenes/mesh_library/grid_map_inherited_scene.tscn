@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bm5wibetprvva"]
+
+[ext_resource type="PackedScene" uid="uid://bdrmfgp6ycsnp" path="res://models/grid_map.glb" id="1_u3h8q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hmjiv"]
+size = Vector3(1.9909668, 6.385269, 1.9909668)
+
+[node name="grid_map" unique_id=1458830339 instance=ExtResource("1_u3h8q")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cone" parent_id_path=PackedInt32Array(537963177) index="0" unique_id=500105402]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cone/StaticBody3D" index="0" unique_id=872166044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018310547, 3.2698443, -0.0020751953)
+shape = SubResource("BoxShape3D_hmjiv")

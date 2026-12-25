@@ -3,9 +3,19 @@
 [ext_resource type="PackedScene" uid="uid://ba5ny306y4gbj" path="res://models/forest.glb" id="1_xijx7"]
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
 [ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
-[ext_resource type="AudioStream" uid="uid://did0togbhbe4s" path="res://audio/sfx/deer.mp3" id="3_bgcxa"]
+[ext_resource type="AudioStream" uid="uid://cehn3xgyts8jy" path="res://audio/music/deer.mp3" id="3_bgcxa"]
+[ext_resource type="Script" uid="uid://cdsnbi1potm48" path="res://scripts/car/cars_spawner.gd" id="5_i1yi8"]
+[ext_resource type="Script" uid="uid://1yh3cqw73njb" path="res://scripts/components/scene_spawner.gd" id="5_sek5r"]
+[ext_resource type="PackedScene" uid="uid://c8fp64wsjh56y" path="res://scenes/car.tscn" id="6_sek5r"]
+[ext_resource type="MeshLibrary" uid="uid://d3j81exdr56i8" path="res://shaders/grid_map.meshlib" id="8_qm7rg"]
 
 [sub_resource type="Environment" id="Environment_hmjiv"]
+ssao_enabled = true
+ssao_radius = 0.35
+ssao_intensity = 4.45
+ssao_power = 4.098121
+ssao_light_affect = 1.0
+ssao_ao_channel_affect = 1.0
 fog_enabled = true
 fog_mode = 1
 fog_density = 0.5
@@ -19,6 +29,12 @@ albedo = Color(0.32172784, 0.32172796, 0.32172817, 1)
 
 [node name="Node3D" type="Node3D" unique_id=1117837356]
 
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=768530779]
+process_mode = 3
+stream = ExtResource("3_bgcxa")
+autoplay = true
+bus = &"Music"
+
 [node name="Pause" parent="." unique_id=1963634754 instance=ExtResource("2_bgcxa")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155551030]
@@ -28,7 +44,10 @@ environment = SubResource("Environment_hmjiv")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.10409069, -1.66893e-06, -0.81791687)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1723685792]
-transform = Transform3D(0.9026462, -4.571362e-08, 0.4303835, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.46944898, 0, 4.848508, -1.4210855e-14)
+transform = Transform3D(0.9026462, -4.571362e-08, 0.43038353, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.469449, 0, 1.7740815, -1.4210855e-14)
+
+[node name="Trees" type="Node3D" parent="." unique_id=363479720]
+transform = Transform3D(0, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, 0, 45.3667, 0.11543685, 3.293133)
 
 [node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045538306, 0, 0.08091688)
@@ -45,8 +64,30 @@ light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
 light_energy = 6.18
 omni_range = 11.215125
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="OmniLight3D" unique_id=768530779]
-process_mode = 3
-stream = ExtResource("3_bgcxa")
-autoplay = true
-bus = &"Music"
+[node name="CarsSpawner" type="Node3D" parent="." unique_id=1330891506 node_paths=PackedStringArray("car_spawners")]
+transform = Transform3D(0, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 0, 45.3667, 0.11543685, -0.7068667)
+script = ExtResource("5_i1yi8")
+car_spawners = [NodePath("CarSpawner"), NodePath("CarSpawner2"), NodePath("CarSpawner3")]
+
+[node name="CarSpawner" type="Node3D" parent="CarsSpawner" unique_id=1366075551]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("6_sek5r")])
+
+[node name="CarSpawner2" type="Node3D" parent="CarsSpawner" unique_id=1588051058]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 4.3, 0, 0)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("6_sek5r")])
+
+[node name="CarSpawner3" type="Node3D" parent="CarsSpawner" unique_id=34088732]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -4.3, 0, 0)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("6_sek5r")])
+
+[node name="GridMap" type="GridMap" parent="." unique_id=638478239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh_library = ExtResource("8_qm7rg")
+data = {
+"cells": PackedInt32Array(21, 65531, 0, 20, 65531, 0, 19, 65531, 0, 18, 65531, 0, 17, 65531, 0, 16, 65531, 0, 15, 65531, 0, 14, 65531, 0, 13, 65531, 0, 12, 65531, 0, 11, 65531, 0, 10, 65531, 0, 9, 65531, 0, 8, 65531, 0, 7, 65531, 0, 6, 65531, 0, 5, 65531, 0, 4, 65531, 0, 3, 65531, 0, 2, 65531, 0, 1, 65531, 0, 0, 65531, 0, 65535, 65531, 0, 65534, 65531, 0, 65533, 65531, 0, 65532, 65531, 0, 65531, 65531, 0, 65530, 65531, 0, 21, 3, 0, 20, 3, 0, 19, 3, 0, 18, 3, 0, 17, 3, 0, 16, 3, 0, 15, 3, 0, 14, 3, 0, 13, 3, 0, 12, 3, 0, 11, 3, 0, 10, 3, 0, 9, 3, 0, 8, 3, 0, 7, 3, 0, 6, 3, 0, 5, 3, 0, 4, 3, 0, 3, 3, 0, 2, 3, 0, 1, 3, 0, 0, 3, 0, 65535, 3, 0, 65534, 3, 0, 65533, 3, 0, 65532, 3, 0, 65531, 3, 0, 65530, 3, 0, 131086, 65525, 0, 131095, 65526, 0, 131073, 65522, 0, 131088, 10, 0, 131074, 11, 0, 196596, 8, 0, 131097, 12, 0, 131083, 12, 0, 131080, 65523, 0, 196602, 65524, 0, 131091, 65524, 0)
+}
+metadata/_editor_floor_ = Vector3(0, 2, 0)
