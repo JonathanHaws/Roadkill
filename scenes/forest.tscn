@@ -8,8 +8,14 @@
 [sub_resource type="Environment" id="Environment_hmjiv"]
 fog_enabled = true
 fog_mode = 1
-fog_density = 1.0
+fog_density = 0.5
 fog_depth_curve = 0.7071067
+volumetric_fog_density = 0.0
+volumetric_fog_emission_energy = 0.0
+
+[sub_resource type="FogMaterial" id="FogMaterial_hmjiv"]
+density = 9.545
+albedo = Color(0.32172784, 0.32172796, 0.32172817, 1)
 
 [node name="Node3D" type="Node3D" unique_id=1117837356]
 
@@ -18,14 +24,20 @@ fog_depth_curve = 0.7071067
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155551030]
 environment = SubResource("Environment_hmjiv")
 
-[node name="CharacterBody3D" parent="." unique_id=1290255182 instance=ExtResource("2_yj5dr")]
-transform = Transform3D(0.30729973, 0, -0.9516128, 0, 1, 0, 0.9516128, 0, 0.30729973, -4.5890245, -0.99494576, 0)
+[node name="Player" parent="." unique_id=1290255182 instance=ExtResource("2_yj5dr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.10409069, -1.66893e-06, -0.81791687)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1723685792]
 transform = Transform3D(0.9026462, -4.571362e-08, 0.4303835, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.46944898, 0, 4.848508, -1.4210855e-14)
 
 [node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045538306, 0, 0.08091688)
+
+[node name="FogVolume" type="FogVolume" parent="forest" unique_id=593136502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.31533, 3.5648804, -1.0852051)
+visible = false
+size = Vector3(2, 9.129761, 12.397949)
+material = SubResource("FogMaterial_hmjiv")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1629680330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79602385, 5.0200095, 0)

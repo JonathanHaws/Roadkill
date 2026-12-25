@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="1_ino5w"]
 [ext_resource type="Script" uid="uid://c0o1jlbtq7wfy" path="res://scripts/menu/pause/toggle.gd" id="1_q52mi"]
 [ext_resource type="PackedScene" uid="uid://egotfpr3iwm" path="res://scenes/menus/main.tscn" id="2_ino5w"]
+[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="3_wxdxv"]
 
 [node name="Pause" type="ColorRect" unique_id=1963634754]
 process_mode = 3
@@ -18,9 +19,13 @@ theme = ExtResource("1_ino5w")
 color = Color(0.047058824, 0.047058824, 0.047058824, 0.74509805)
 script = ExtResource("1_q52mi")
 
-[node name="Main" parent="." unique_id=437949584 instance=ExtResource("2_ino5w")]
+[node name="Control" type="Control" parent="." unique_id=1145886945]
+anchors_preset = 0
+offset_left = 31.0
+offset_top = 31.0
+offset_right = 71.0
+offset_bottom = 71.0
+script = ExtResource("3_wxdxv")
+
+[node name="Main" parent="Control" unique_id=437949584 instance=ExtResource("2_ino5w")]
 layout_mode = 0
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 78.0
-offset_bottom = 40.0

@@ -7,7 +7,7 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hmjiv"]
 height = 1.4389648
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh")]
+[node name="Player" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_qhqgy")
 mesh = NodePath("Mesh")
 
@@ -20,7 +20,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3950815, 0)
 spring_length = 2.6
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1964111299 node_paths=PackedStringArray("Body", "SpringArm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4182082, 2.532514)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.395, 2.463149)
 fov = 80.0
 script = ExtResource("1_g2els")
 Body = NodePath("..")

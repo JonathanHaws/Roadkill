@@ -1,16 +1,12 @@
 [gd_scene format=3 uid="uid://do1pgsuwrmfho"]
 
-[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="1_ijnht"]
 [ext_resource type="Script" uid="uid://cr8b5cjkxlwme" path="res://scripts/menu/video/resolution.gd" id="1_mwgru"]
 [ext_resource type="Script" uid="uid://ewed1q5g7x5t" path="res://scripts/menu/video/window_mode.gd" id="2_ijnht"]
 [ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="2_v0341"]
 
 [node name="Video" type="VBoxContainer" unique_id=437949584]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 84.0
-offset_bottom = 46.0
-script = ExtResource("1_ijnht")
+offset_right = 123.0
+offset_bottom = 101.0
 
 [node name="Resolution" type="HBoxContainer" parent="." unique_id=2019139403 node_paths=PackedStringArray("increase_button", "decrease_button", "resolution_label")]
 layout_mode = 2

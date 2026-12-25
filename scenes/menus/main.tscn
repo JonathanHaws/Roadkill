@@ -3,19 +3,21 @@
 [ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="1_ino5w"]
 [ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="1_iohl6"]
 [ext_resource type="Script" uid="uid://be6v6ohopx5aa" path="res://scripts/menu/pause/quit.gd" id="2_q52mi"]
-[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="2_wxdxv"]
+[ext_resource type="Script" uid="uid://b5mhyos4qc7r2" path="res://scripts/menu/pause/restart.gd" id="2_tjt80"]
 
 [node name="Main" type="VBoxContainer" unique_id=437949584]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 84.0
-offset_bottom = 46.0
+offset_right = 144.0
+offset_bottom = 178.0
 theme = ExtResource("1_ino5w")
-script = ExtResource("2_wxdxv")
 
 [node name="Label" type="Label" parent="." unique_id=542073310]
 layout_mode = 2
 text = "ROADKILL"
+
+[node name="Restart" type="Button" parent="." unique_id=2080815094]
+layout_mode = 2
+text = "Restart"
+script = ExtResource("2_tjt80")
 
 [node name="Video" type="Button" parent="." unique_id=622548315 node_paths=PackedStringArray("node_to_replace")]
 layout_mode = 2

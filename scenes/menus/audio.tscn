@@ -2,14 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="1_1tatn"]
 [ext_resource type="Script" uid="uid://b3ivfa4dsw0qi" path="res://scripts/menu/volume_adjustment.gd" id="1_rc61o"]
-[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="1_xd8qu"]
 
 [node name="Audio" type="VBoxContainer" unique_id=437949584]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 84.0
-offset_bottom = 46.0
-script = ExtResource("1_xd8qu")
+offset_right = 209.0
+offset_bottom = 112.0
 
 [node name="Master" type="HBoxContainer" parent="." unique_id=395796470]
 layout_mode = 2

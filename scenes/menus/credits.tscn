@@ -4,11 +4,8 @@
 [ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="3_44wmd"]
 
 [node name="Credits" type="VBoxContainer" unique_id=437949584]
-offset_left = 6.0
-offset_top = 6.0
-offset_right = 84.0
-offset_bottom = 46.0
-script = ExtResource("1_iiqlc")
+offset_right = 202.0
+offset_bottom = 110.0
 
 [node name="Label" type="Label" parent="." unique_id=56932546]
 layout_mode = 2
