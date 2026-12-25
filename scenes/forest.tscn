@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://ba5ny306y4gbj" path="res://models/forest.glb" id="1_xijx7"]
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
+[ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
+[ext_resource type="AudioStream" uid="uid://did0togbhbe4s" path="res://audio/sfx/deer.mp3" id="3_bgcxa"]
 
 [sub_resource type="Environment" id="Environment_hmjiv"]
 fog_enabled = true
@@ -16,8 +18,8 @@ fog_depth_curve = 0.7071067
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155551030]
 environment = SubResource("Environment_hmjiv")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1655704193]
-transform = Transform3D(0.22069687, 0.28453413, -0.9329165, 0, 0.9565015, 0.29172742, 0.97534245, -0.06438333, 0.21109688, -4.950019, 3.197315, 0.28194165)
+[node name="CharacterBody3D" parent="." unique_id=1290255182 instance=ExtResource("2_yj5dr")]
+transform = Transform3D(0.30729973, 0, -0.9516128, 0, 1, 0, 0.9516128, 0, 0.30729973, -4.5890245, -0.99494576, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1723685792]
 transform = Transform3D(0.9026462, -4.571362e-08, 0.4303835, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.46944898, 0, 4.848508, -1.4210855e-14)
@@ -30,3 +32,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79602385, 5.0200095, 0)
 light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
 light_energy = 6.18
 omni_range = 11.215125
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="OmniLight3D" unique_id=768530779]
+process_mode = 3
+stream = ExtResource("3_bgcxa")
+autoplay = true
+bus = &"Music"

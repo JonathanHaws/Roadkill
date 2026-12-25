@@ -1,0 +1,48 @@
+extends CharacterBody3D
+@export var mesh: Node3D
+@export var move_speed: float = 3.0
+@export var sprint_speed: float = 8.0
+@export var acceleration: float = 40.0
+@export var friction: float = 5.0
+@export var jump_velocity: float = 4.5
+
+func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
+	if mesh == null or direction.is_zero_approx(): return
+	var original_rotation: Vector3 = mesh.global_rotation
+	mesh.look_at(mesh.global_position + direction, Vector3.UP)
+	var target_rotation: float = mesh.global_rotation.y
+	mesh.global_rotation = original_rotation
+	mesh.global_rotation.y = lerp_angle(original_rotation.y, target_rotation, 10.0 * delta)
+
+func _physics_process(delta: float) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	var forward_input: float = Input.get_axis("forward", "back")
+	var right_input: float = Input.get_axis("left", "right")
+	var direction: Vector3 = Vector3.ZERO
+	var current_speed: float = sprint_speed if Input.is_action_pressed("sprint") else move_speed
+
+	if camera != null:
+		var forward: Vector3 = -camera.global_basis.z
+		var right: Vector3 = camera.global_basis.x
+		forward.y = 0.0
+		right.y = 0.0
+		direction = (forward.normalized() * -forward_input + right.normalized() * right_input).normalized()
+
+	if direction != Vector3.ZERO:
+		velocity.x += direction.x * acceleration * delta
+		velocity.z += direction.z * acceleration * delta
+		rotate_mesh_towards_direction(direction, delta)
+	else:
+		velocity.x = lerp(velocity.x, 0.0, friction * delta)
+		velocity.z = lerp(velocity.z, 0.0, friction * delta)
+
+	var horizontal_velocity: Vector2 = Vector2(velocity.x, velocity.z).limit_length(current_speed)
+	velocity.x = horizontal_velocity.x
+	velocity.z = horizontal_velocity.y
+
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	elif Input.is_action_just_pressed("jump"):
+		velocity.y = jump_velocity
+
+	move_and_slide()

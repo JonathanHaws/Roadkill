@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://yqe8ex01l3at"]
+
+[ext_resource type="PackedScene" uid="uid://bcyngdrqignib" path="res://models/deer.glb" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cb280o7nchelp" path="res://scripts/camera/third_person_camera.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://d3ewbu388240i" path="res://scripts/player/player.gd" id="1_qhqgy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hmjiv"]
+height = 1.4389648
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh")]
+script = ExtResource("1_qhqgy")
+mesh = NodePath("Mesh")
+
+[node name="Mesh" type="Node3D" parent="." unique_id=886351886]
+
+[node name="deer" parent="Mesh" unique_id=452570159 instance=ExtResource("1_3vyb7")]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=288886374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3950815, 0)
+spring_length = 2.6
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1964111299 node_paths=PackedStringArray("Body", "SpringArm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4182082, 2.532514)
+fov = 80.0
+script = ExtResource("1_g2els")
+Body = NodePath("..")
+SpringArm = NodePath("../SpringArm3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=400046278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7194824, 0)
+shape = SubResource("CapsuleShape3D_hmjiv")
