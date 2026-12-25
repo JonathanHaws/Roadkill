@@ -11,8 +11,12 @@ func _ready() -> void:
 
 func _on_area_entered(area: Area3D) -> void:
 	#print('test ', area.is_in_group("fatal"))
-	if area.is_in_group("fatal") and get_tree().current_scene:
-		get_tree().call_deferred("reload_current_scene")
+	if area.is_in_group("fatal"):
+		$AnimationPlayer.play("death")
+
+func reload_scene():
+	if not get_tree().current_scene: return
+	get_tree().call_deferred("reload_current_scene")
 
 func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 	if mesh == null or direction.is_zero_approx(): return

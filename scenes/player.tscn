@@ -3,6 +3,44 @@
 [ext_resource type="PackedScene" uid="uid://bcyngdrqignib" path="res://models/deer.glb" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cb280o7nchelp" path="res://scripts/camera/third_person_camera.gd" id="1_g2els"]
 [ext_resource type="Script" uid="uid://d3ewbu388240i" path="res://scripts/player/player.gd" id="1_qhqgy"]
+[ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="2_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://bl3dmhgu2uuu7" path="res://audio/sfx/crash1.mp3" id="3_tuyoq"]
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "death"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Audio/Crash")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": ["crash1", -1.0],
+"method": &"spawn_sound"
+}]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"reload_scene"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tuyoq"]
+_data = {
+&"death": SubResource("Animation_qlg0r")
+}
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hmjiv"]
 radius = 0.20361328
@@ -15,6 +53,21 @@ height = 1.4389648
 [node name="Player" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_qhqgy")
 mesh = NodePath("Mesh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711027911]
+libraries/ = SubResource("AnimationLibrary_tuyoq")
+
+[node name="Audio" type="Node" parent="." unique_id=1580264080]
+
+[node name="Footsteps" type="Node" parent="Audio" unique_id=861331539]
+script = ExtResource("2_qlg0r")
+SOUNDS = Array[AudioStream]([ExtResource("3_tuyoq")])
+ADD_TO_ROOT = true
+
+[node name="Crash" type="Node" parent="Audio" unique_id=1021683714]
+script = ExtResource("2_qlg0r")
+SOUNDS = Array[AudioStream]([ExtResource("3_tuyoq")])
+ADD_TO_ROOT = true
 
 [node name="Mesh" type="Node3D" parent="." unique_id=886351886]
 

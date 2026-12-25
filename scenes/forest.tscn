@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
 [ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="2_ercsu"]
 [ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
-[ext_resource type="AudioStream" uid="uid://cehn3xgyts8jy" path="res://audio/music/deer.mp3" id="3_bgcxa"]
+[ext_resource type="AudioStream" uid="uid://dop7hhb1fwmyv" path="res://audio/music/deer.mp3" id="3_bgcxa"]
 [ext_resource type="Script" uid="uid://cdsnbi1potm48" path="res://scripts/car/cars_spawner.gd" id="5_i1yi8"]
 [ext_resource type="Script" uid="uid://1yh3cqw73njb" path="res://scripts/components/scene_spawner.gd" id="5_sek5r"]
 [ext_resource type="PackedScene" uid="uid://c8fp64wsjh56y" path="res://scenes/car.tscn" id="6_sek5r"]
