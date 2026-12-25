@@ -6,6 +6,14 @@ extends CharacterBody3D
 @export var friction: float = 5.0
 @export var jump_velocity: float = 4.5
 
+func _ready() -> void:
+	$Area3D.area_entered.connect(_on_area_entered)
+
+func _on_area_entered(area: Area3D) -> void:
+	#print('test ', area.is_in_group("fatal"))
+	if area.is_in_group("fatal"):
+		get_tree().call_deferred("reload_current_scene")
+
 func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 	if mesh == null or direction.is_zero_approx(): return
 	var original_rotation: Vector3 = mesh.global_rotation

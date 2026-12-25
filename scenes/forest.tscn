@@ -65,7 +65,7 @@ light_energy = 6.18
 omni_range = 11.215125
 
 [node name="CarsSpawner" type="Node3D" parent="." unique_id=1330891506 node_paths=PackedStringArray("car_spawners")]
-transform = Transform3D(0, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 0, 45.3667, 0.11543685, -0.7068667)
+transform = Transform3D(0, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 0, 45.3667, 0.11543685, -0.8682222)
 script = ExtResource("5_i1yi8")
 car_spawners = [NodePath("CarSpawner"), NodePath("CarSpawner2"), NodePath("CarSpawner3")]
 
