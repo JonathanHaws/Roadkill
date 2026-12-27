@@ -70,6 +70,24 @@ tracks/1/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_d2wvv"]
+resource_name = "fire"
+loop_mode = 1
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"Idle", 0.3],
+"method": &"play"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_fjrip"]
 resource_name = "idle"
 tracks/0/type = "method"
@@ -212,6 +230,7 @@ tracks/2/keys = {
 _data = {
 &"death": SubResource("Animation_qlg0r"),
 &"fall": SubResource("Animation_y4r1p"),
+&"fire": SubResource("Animation_d2wvv"),
 &"idle": SubResource("Animation_fjrip"),
 &"jump": SubResource("Animation_ur7pv"),
 &"run": SubResource("Animation_tuyoq"),
@@ -234,11 +253,12 @@ height = 1.0222168
 radius = 0.37597656
 height = 1.4389648
 
-[node name="Player" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh") groups=["player_body"]]
+[node name="Player" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh", "hats") groups=["player_body"]]
 script = ExtResource("1_qhqgy")
 mesh = NodePath("Mesh")
+hats = [NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/BritishTopHat"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Cone"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/RussianHat")]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711027911]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711027911 groups=["player_anim_player"]]
 libraries/ = SubResource("AnimationLibrary_tuyoq")
 
 [node name="Audio" type="Node" parent="." unique_id=1580264080]
@@ -256,13 +276,13 @@ ADD_TO_ROOT = true
 
 [node name="snow_step_1" type="AudioStreamPlayer" parent="Audio/Footsteps" unique_id=1038663197]
 stream = ExtResource("4_fjrip")
-volume_db = -15.0
+volume_db = -19.0
 pitch_scale = 15.0
 bus = &"SFX"
 
 [node name="snow_step_2" type="AudioStreamPlayer" parent="Audio/Footsteps" unique_id=1037698064]
 stream = ExtResource("5_smehm")
-volume_db = -15.0
+volume_db = -19.0
 pitch_scale = 15.0
 bus = &"SFX"
 
@@ -290,7 +310,7 @@ bus = &"SFX"
 
 [node name="deer" parent="Mesh" unique_id=452570159 instance=ExtResource("1_3vyb7")]
 
-[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=2018527284]
+[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=814144781]
 autoplay = &"Idle"
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=288886374]
@@ -317,7 +337,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7194824, 0)
 shape = SubResource("CapsuleShape3D_qhqgy")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1509854115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5305209, 1.5461936, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5305209, 1.5461936, -0.6831665)
 light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
 light_energy = 4.0
 light_specular = 0.0

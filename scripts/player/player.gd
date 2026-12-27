@@ -8,12 +8,27 @@ extends CharacterBody3D
 
 @export var current_level: String = "hub"
 
+@export var hats: Array[Node3D] = []
+func set_hat(hat_index: int) -> void:
+	for hat in hats:
+		hat.visible = false
+	if hat_index < 0 or hat_index >= hats.size(): return
+	hats[hat_index].visible = true
+
+func set_player_transform(new_transform: Transform3D) -> void:
+	global_transform = new_transform
+	mesh.rotation = Vector3.ZERO
+	velocity = Vector3.ZERO
+	$Camera3D.restore_initial_transform()
+
 func _ready() -> void:
+	set_hat(0)
 	$Area3D.area_entered.connect(_on_area_entered)
 
 func is_in_uninterruptible_animation() -> bool:
 	return $AnimationPlayer.current_animation in [
 		"death",
+		"fire",
 		"stun"
 	]
 
@@ -42,10 +57,7 @@ func teleport_player_to_spawn_group(group: String = "hub") -> void:
 	
 	var spawn = get_tree().get_first_node_in_group(group)	
 	if spawn == null: return
-	global_transform = spawn.global_transform
-	mesh.rotation = Vector3.ZERO
-	$Camera3D.restore_initial_transform()
-	velocity = Vector3.ZERO
+	set_player_transform(spawn.global_transform)
 	current_level = group
 	
 	#print("teleporting ", name, " to ", spawn.name, " in group ", group)
@@ -64,6 +76,7 @@ func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	#print(current_level)
+	if $AnimationPlayer.current_animation in ["fire"]: return
 	
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	var forward_input: float = Input.get_axis("forward", "back")

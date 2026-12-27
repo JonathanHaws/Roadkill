@@ -9,3 +9,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	update_label()
+
+	#hide if in hub
+	var player = get_tree().get_first_node_in_group("player_body")
+	if player == null: return
+	visible = player.current_level != "hub"

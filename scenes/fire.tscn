@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://48lwmavix4eo"]
+
+[ext_resource type="Script" uid="uid://brkri1rt6bmnm" path="res://scripts/fire.gd" id="1_52nqi"]
+[ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_xqmqg"]
+
+[sub_resource type="Animation" id="Animation_g5mbl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Control:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_52nqi"]
+resource_name = "fire_enter"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"make_current"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Control:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_rach5"]
+resource_name = "fire_exit"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [true],
+"method": &"clear_current"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Control:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xqmqg"]
+_data = {
+&"RESET": SubResource("Animation_g5mbl"),
+&"fire_enter": SubResource("Animation_52nqi"),
+&"fire_exit": SubResource("Animation_rach5")
+}
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_xqmqg"]
+radius = 2.9082031
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hmjiv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycex8"]
+albedo_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_52nqi"]
+size = Vector3(0.4, 1.015, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ycex8"]
+
+[node name="Fire" type="Area3D" unique_id=584927212 node_paths=PackedStringArray("camera", "exit_button", "previous_hat_button", "next_hat_button")]
+script = ExtResource("1_52nqi")
+camera = NodePath("Camera3D")
+exit_button = NodePath("Control/VBoxContainer/Exit")
+previous_hat_button = NodePath("Control/VBoxContainer/HBoxContainer2/Button")
+next_hat_button = NodePath("Control/VBoxContainer/HBoxContainer2/Button2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1966485161]
+root_node = NodePath("../Camera3D")
+libraries/ = SubResource("AnimationLibrary_xqmqg")
+autoplay = &"RESET"
+
+[node name="Control" type="Control" parent="." unique_id=1136641831]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1949481633]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -315.0
+offset_top = -128.0
+offset_right = -26.0
+offset_bottom = -26.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/VBoxContainer" unique_id=1618919230]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=655928252]
+layout_mode = 2
+theme = ExtResource("2_xqmqg")
+text = "Previous Hat"
+
+[node name="Button2" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=1158070516]
+layout_mode = 2
+theme = ExtResource("2_xqmqg")
+text = "Next Hat"
+
+[node name="Exit" type="Button" parent="Control/VBoxContainer" unique_id=2103880580]
+layout_mode = 2
+theme = ExtResource("2_xqmqg")
+text = "Exit Customization"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1059742406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41879463, 0.67718506, 0.2690735)
+shape = SubResource("CylinderShape3D_xqmqg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1670693741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8392161, 0)
+mesh = SubResource("CylinderMesh_hmjiv")
+surface_material_override/0 = SubResource("StandardMaterial3D_ycex8")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=971935611]
+transform = Transform3D(-0.87648827, 0.024312325, -0.48080894, 0, 0.99872404, 0.050500937, 0.48142323, 0.04426348, -0.8753699, -2.4604678, 0.81406647, -5.360606)
+fov = 13.3
+
+[node name="PlayerSpot" type="Node3D" parent="." unique_id=1466910837]
+transform = Transform3D(0.7193398, 0, 0.6946584, 0, 1, 0, -0.6946584, 0, 0.7193398, 0.974, -0.01, -0.156)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerSpot" unique_id=1224387572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, 0)
+visible = false
+mesh = SubResource("BoxMesh_52nqi")
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=845385756]
+transform = Transform3D(15.865, 0, 0, 0, 15.865, 0, 0, 0, 15.865, 0, 0, 0)
+visible = false
+mesh = SubResource("PlaneMesh_ycex8")
