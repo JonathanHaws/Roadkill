@@ -6,7 +6,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hmjiv"]
 size = Vector3(3.7439013, 1.5519562, 5.792385)
 
-[node name="Car" type="Node3D" unique_id=1397095351]
+[node name="Car" type="Node3D" unique_id=1397095351 groups=["car"]]
 script = ExtResource("1_qt2eu")
 
 [node name="car" parent="." unique_id=113846916 instance=ExtResource("1_c35m8")]

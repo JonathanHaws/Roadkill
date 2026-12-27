@@ -6,6 +6,8 @@ extends CharacterBody3D
 @export var friction: float = 5.0
 @export var jump_velocity: float = 4.5
 
+@export var current_level: String = "hub"
+
 func _ready() -> void:
 	$Area3D.area_entered.connect(_on_area_entered)
 
@@ -14,6 +16,19 @@ func _on_area_entered(area: Area3D) -> void:
 	if area.is_in_group("fatal"):
 		$AnimationPlayer.play("death")
 
+func teleport_player_to_spawn_group(group: String = "hub") -> void:
+	#print(group)
+	
+	var spawn = get_tree().get_first_node_in_group(group)	
+	if spawn == null: return
+	global_transform = spawn.global_transform
+	mesh.rotation = Vector3.ZERO
+	$Camera3D.restore_initial_transform()
+	velocity = Vector3.ZERO
+	current_level = group
+	
+	#print("teleporting ", name, " to ", spawn.name, " in group ", group)
+	
 func reload_scene():
 	if not get_tree().current_scene: return
 	get_tree().call_deferred("reload_current_scene")
@@ -27,6 +42,8 @@ func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 	mesh.global_rotation.y = lerp_angle(original_rotation.y, target_rotation, 10.0 * delta)
 
 func _physics_process(delta: float) -> void:
+	#print(current_level)
+	
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	var forward_input: float = Input.get_axis("forward", "back")
 	var right_input: float = Input.get_axis("left", "right")

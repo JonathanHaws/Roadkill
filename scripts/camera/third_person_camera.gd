@@ -117,8 +117,8 @@ func restore_initial_transform() -> void:
 	global_basis = Visual.global_basis
 	SpringArm.global_basis = Visual.global_basis
 	
-	Root.reset_physics_interpolation()
-	Body.reset_physics_interpolation()
+	if Root: Root.reset_physics_interpolation()
+	if Body: Body.reset_physics_interpolation()
 	SpringArm.reset_physics_interpolation()
 	reset_physics_interpolation()
 	
