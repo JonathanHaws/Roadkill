@@ -6,7 +6,6 @@ var spawn_timer: float = 0.0
 
 func _process(_delta: float) -> void:
 	if active == false: return
-	print('test')
 
 	# Spawn challenges
 	spawn_timer += _delta
@@ -21,7 +20,7 @@ func _process(_delta: float) -> void:
 			return
 	clear_cars()
 	active = false
-	print('deactivating level. no players left')
+	#print('deactivating level. no players left')
 
 func clear_cars() -> void:
 	for car in get_tree().get_nodes_in_group("car"):
