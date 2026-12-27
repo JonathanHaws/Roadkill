@@ -40,6 +40,7 @@ radius = 1.3212891
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=768530779]
 process_mode = 3
 stream = ExtResource("3_bgcxa")
+volume_db = -15.0
 autoplay = true
 bus = &"Music"
 

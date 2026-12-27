@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://d3ewbu388240i" path="res://scripts/player/player.gd" id="1_qhqgy"]
 [ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="2_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://bl3dmhgu2uuu7" path="res://audio/sfx/crash1.mp3" id="3_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://lme1ta6eq5y3" path="res://audio/sfx/snow_step_1.ogg" id="4_fjrip"]
+[ext_resource type="AudioStream" uid="uid://o2jy5k7sutjn" path="res://audio/sfx/snow_step_2.ogg" id="5_smehm"]
 
 [sub_resource type="Animation" id="Animation_qlg0r"]
 resource_name = "death"
@@ -37,9 +39,215 @@ tracks/1/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_y4r1p"]
+resource_name = "fall"
+length = 0.7500041890185326
+step = 0.041666668
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("Fall"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"Fall", 0.4],
+"method": &"play"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Audio/Footsteps")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.375),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_random_child"
+}, {
+"args": [],
+"method": &"play_random_child"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_fjrip"]
+resource_name = "idle"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"Idle", 0.3],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ur7pv"]
+resource_name = "jump"
+length = 0.7500041890185326
+step = 0.041666668
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("Jump"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"Jump", 0.05],
+"method": &"play"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Audio/Footsteps")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.375),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_random_child"
+}, {
+"args": [],
+"method": &"play_random_child"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_tuyoq"]
+resource_name = "run"
+length = 0.7500041890185326
+step = 0.041666668
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("Run"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"Run", 0.1],
+"method": &"play"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Audio/Footsteps")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.375),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_random_child"
+}, {
+"args": [],
+"method": &"play_random_child"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_smehm"]
+resource_name = "walk"
+length = 0.7500041890185326
+step = 0.041666668
+tracks/0/type = "animation"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"clips": PackedStringArray("Walk"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mesh/deer/AnimationPlayer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"Walk", 0.1],
+"method": &"play"
+}]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Audio/Footsteps")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.375),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_random_child"
+}, {
+"args": [],
+"method": &"play_random_child"
+}]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tuyoq"]
 _data = {
-&"death": SubResource("Animation_qlg0r")
+&"death": SubResource("Animation_qlg0r"),
+&"fall": SubResource("Animation_y4r1p"),
+&"idle": SubResource("Animation_fjrip"),
+&"jump": SubResource("Animation_ur7pv"),
+&"run": SubResource("Animation_tuyoq"),
+&"walk": SubResource("Animation_smehm")
 }
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hmjiv"]
@@ -64,6 +272,18 @@ script = ExtResource("2_qlg0r")
 SOUNDS = Array[AudioStream]([ExtResource("3_tuyoq")])
 ADD_TO_ROOT = true
 
+[node name="snow_step_1" type="AudioStreamPlayer" parent="Audio/Footsteps" unique_id=1038663197]
+stream = ExtResource("4_fjrip")
+volume_db = -10.0
+pitch_scale = 15.0
+bus = &"SFX"
+
+[node name="snow_step_2" type="AudioStreamPlayer" parent="Audio/Footsteps" unique_id=1037698064]
+stream = ExtResource("5_smehm")
+volume_db = -10.0
+pitch_scale = 15.0
+bus = &"SFX"
+
 [node name="Crash" type="Node" parent="Audio" unique_id=1021683714]
 script = ExtResource("2_qlg0r")
 SOUNDS = Array[AudioStream]([ExtResource("3_tuyoq")])
@@ -73,23 +293,7 @@ ADD_TO_ROOT = true
 
 [node name="deer" parent="Mesh" unique_id=452570159 instance=ExtResource("1_3vyb7")]
 
-[node name="Skeleton3D" parent="Mesh/deer/rig" parent_id_path=PackedInt32Array(452570159, 1315701503) index="0" unique_id=666068311]
-bones/0/position = Vector3(-2.29504e-08, 0.6078555, 0.2368318)
-bones/11/rotation = Quaternion(0.8601465, -0.47493422, 0.17586884, -0.060461506)
-bones/13/rotation = Quaternion(-0.64247316, -0.24893422, 0.6928901, -0.21251646)
-bones/16/rotation = Quaternion(0.8601468, 0.47493345, -0.17586942, -0.060461704)
-bones/19/rotation = Quaternion(0.12329419, 0.9258979, 0.3540585, -0.04641354)
-bones/21/rotation = Quaternion(0.29621264, 0.6536002, 0.69646144, -0.0025350552)
-bones/23/rotation = Quaternion(0.11587838, 0.0056581004, -0.00024567495, 0.9932473)
-bones/24/rotation = Quaternion(0.14248274, -0.03677107, -0.021480644, 0.98888075)
-bones/25/rotation = Quaternion(-0.286884, 0.6576971, 0.69640726, 0.012208049)
-bones/27/rotation = Quaternion(0.1158783, -0.0056580864, 0.0002456639, 0.9932473)
-bones/28/rotation = Quaternion(0.14248277, 0.036771037, 0.021480687, 0.98888075)
-bones/31/rotation = Quaternion(-0.28751346, 0.5738357, 0.6512088, -0.40493932)
-bones/33/rotation = Quaternion(0.36023143, -0.0005492065, 0.0018542198, 0.932861)
-bones/36/rotation = Quaternion(0.28751338, 0.57383573, 0.65120876, 0.40493923)
-
-[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=1266544536]
+[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=2012311300]
 autoplay = &"Idle"
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=288886374]

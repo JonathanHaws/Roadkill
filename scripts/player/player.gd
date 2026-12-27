@@ -11,6 +11,28 @@ extends CharacterBody3D
 func _ready() -> void:
 	$Area3D.area_entered.connect(_on_area_entered)
 
+func is_in_uninterruptible_animation() -> bool:
+	return $AnimationPlayer.current_animation in [
+		"death",
+		"stun"
+	]
+
+func update_animation(input_vector: Vector3) -> void:
+	
+	if is_in_uninterruptible_animation(): return
+	
+	var animation: String = "idle"
+	
+	if not is_on_floor():
+		animation = "jump" if velocity.y > 0.0 else "fall"
+	
+	elif input_vector != Vector3.ZERO:
+		animation = "run" if Input.is_action_pressed("sprint") else "walk"
+
+	if $AnimationPlayer.current_animation != animation:
+		$AnimationPlayer.play(animation, 0)
+
+
 func _on_area_entered(area: Area3D) -> void:
 	#print('test ', area.is_in_group("fatal"))
 	if area.is_in_group("fatal"):
@@ -76,3 +98,5 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 
 	move_and_slide()
+	
+	update_animation(direction)
