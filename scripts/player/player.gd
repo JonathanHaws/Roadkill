@@ -1,15 +1,37 @@
-extends CharacterBody3D
+extends RigidBody3D
 @export var mesh: Node3D
 @export var move_speed: float = 3.0
 @export var sprint_speed: float = 8.0
 @export var acceleration: float = 40.0
 @export var friction: float = 5.0
 @export var jump_velocity: float = 4.5
-
 @export var current_level: String = "hub"
+@export var skeleton: Skeleton3D
+@export var ragdoll: PhysicalBoneSimulator3D
 
 func _ready() -> void:
 	$Area3D.area_entered.connect(_on_area_entered)
+
+func set_ragdoll_active(active: bool) -> void:
+	if active:
+		ragdoll.active = true
+		set_physics_process(false)
+		$CollisionShape3D.disabled = true
+		ragdoll.physical_bones_start_simulation()
+
+		#for bone in ragdoll.get_children():
+			#if bone is PhysicalBone3D:
+				#bone.apply_central_impulse(Vector3(
+					#randf_range(-3.0, 3.0),
+					#randf_range(1.0, 4.0),
+					#randf_range(-3.0, 3.0)
+				#))
+	else:
+		ragdoll.active = false
+		ragdoll.physical_bones_stop_simulation()
+		set_physics_process(true)
+		$CollisionShape3D.disabled = false
+		$AnimationPlayer.play("idle")
 
 func is_in_uninterruptible_animation() -> bool:
 	return $AnimationPlayer.current_animation in [
@@ -17,14 +39,23 @@ func is_in_uninterruptible_animation() -> bool:
 		"stun"
 	]
 
+func is_on_floor() -> bool:
+	var ray := PhysicsRayQueryParameters3D.create(
+		global_position,
+		global_position + Vector3.DOWN * 1.2
+	)
+
+	ray.exclude = [get_rid()]
+
+	return not get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
 func update_animation(input_vector: Vector3) -> void:
 	
 	if is_in_uninterruptible_animation(): return
-	
 	var animation: String = "idle"
 	
 	if not is_on_floor():
-		animation = "jump" if velocity.y > 0.0 else "fall"
+		animation = "jump" if linear_velocity.y > 0.0 else "fall"
 	
 	elif input_vector != Vector3.ZERO:
 		animation = "run" if Input.is_action_pressed("sprint") else "walk"
@@ -36,19 +67,21 @@ func update_animation(input_vector: Vector3) -> void:
 func _on_area_entered(area: Area3D) -> void:
 	#print('test ', area.is_in_group("fatal"))
 	if area.is_in_group("fatal"):
-		$AnimationPlayer.play("death")
+		#$AnimationPlayer.play("death")
+		pass
 
 func teleport_player_to_spawn_group(group: String = "hub") -> void:
 	#print(group)
-	
+
 	var spawn = get_tree().get_first_node_in_group(group)	
 	if spawn == null: return
 	global_transform = spawn.global_transform
 	mesh.rotation = Vector3.ZERO
 	$Camera3D.restore_initial_transform()
-	velocity = Vector3.ZERO
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
 	current_level = group
-	
+
 	#print("teleporting ", name, " to ", spawn.name, " in group ", group)
 	
 func reload_scene():
@@ -65,7 +98,7 @@ func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	#print(current_level)
-	
+
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	var forward_input: float = Input.get_axis("forward", "back")
 	var right_input: float = Input.get_axis("left", "right")
@@ -80,23 +113,21 @@ func _physics_process(delta: float) -> void:
 		direction = (forward.normalized() * -forward_input + right.normalized() * right_input).normalized()
 
 	if direction != Vector3.ZERO:
-		velocity.x += direction.x * acceleration * delta
-		velocity.z += direction.z * acceleration * delta
+		linear_velocity.x += direction.x * acceleration * delta
+		linear_velocity.z += direction.z * acceleration * delta
 		rotate_mesh_towards_direction(direction, delta)
 	else:
-		velocity.x = lerp(velocity.x, 0.0, friction * delta)
-		velocity.z = lerp(velocity.z, 0.0, friction * delta)
+		linear_velocity.x = move_toward(linear_velocity.x, 0.0, friction * delta)
+		linear_velocity.z = move_toward(linear_velocity.z, 0.0, friction * delta)
 
-	var horizontal_velocity: Vector2 = Vector2(velocity.x, velocity.z).limit_length(current_speed)
-	velocity.x = horizontal_velocity.x
-	velocity.z = horizontal_velocity.y
+	var horizontal_velocity: Vector2 = Vector2(linear_velocity.x, linear_velocity.z).limit_length(current_speed)
+	linear_velocity.x = horizontal_velocity.x
+	linear_velocity.z = horizontal_velocity.y
 
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	
-	elif Input.is_action_just_pressed("jump"):
-		velocity.y = jump_velocity
 
-	move_and_slide()
-	
+	linear_velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed("jump"):
+		linear_velocity.y = jump_velocity
+
 	update_animation(direction)
