@@ -41,6 +41,7 @@ import/blender/enabled=false
 [global_group]
 
 fatal="A collision that is fatal"
+menu_sound=""
 
 [input]
 

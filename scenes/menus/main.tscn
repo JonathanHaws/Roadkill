@@ -4,44 +4,56 @@
 [ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="1_iohl6"]
 [ext_resource type="Script" uid="uid://be6v6ohopx5aa" path="res://scripts/menu/pause/quit.gd" id="2_q52mi"]
 [ext_resource type="Script" uid="uid://b5mhyos4qc7r2" path="res://scripts/menu/pause/restart.gd" id="2_tjt80"]
+[ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="5_lu6yq"]
+[ext_resource type="AudioStream" uid="uid://b5i2sb2btnhd2" path="res://audio/sfx/menu.ogg" id="6_q4m8a"]
 
 [node name="Main" type="VBoxContainer" unique_id=437949584]
 offset_right = 144.0
 offset_bottom = 178.0
 theme = ExtResource("1_ino5w")
 
-[node name="Label" type="Label" parent="." unique_id=542073310]
+[node name="Label" type="Label" parent="." unique_id=542073310 groups=["menu_sound"]]
 layout_mode = 2
 text = "ROADKILL"
 
-[node name="Restart" type="Button" parent="." unique_id=2080815094]
+[node name="Restart" type="Button" parent="." unique_id=2080815094 groups=["menu_sound"]]
 layout_mode = 2
 text = "Restart"
 script = ExtResource("2_tjt80")
 
-[node name="Video" type="Button" parent="." unique_id=622548315 node_paths=PackedStringArray("node_to_replace")]
+[node name="Video" type="Button" parent="." unique_id=622548315 node_paths=PackedStringArray("node_to_replace") groups=["menu_sound"]]
 layout_mode = 2
 text = "Video"
 script = ExtResource("1_iohl6")
 scene_file = "uid://do1pgsuwrmfho"
 node_to_replace = NodePath("..")
 
-[node name="Audio" type="Button" parent="." unique_id=1327245846 node_paths=PackedStringArray("node_to_replace")]
+[node name="Audio" type="Button" parent="." unique_id=1327245846 node_paths=PackedStringArray("node_to_replace") groups=["menu_sound"]]
 layout_mode = 2
 text = "Audio"
 script = ExtResource("1_iohl6")
 scene_file = "uid://cxj1b5hwf20vr"
 node_to_replace = NodePath("..")
 
-[node name="Credits" type="Button" parent="." unique_id=2045697500 node_paths=PackedStringArray("node_to_replace")]
+[node name="Credits" type="Button" parent="." unique_id=2045697500 node_paths=PackedStringArray("node_to_replace") groups=["menu_sound"]]
 layout_mode = 2
 text = "Credits"
 script = ExtResource("1_iohl6")
 scene_file = "uid://ch8h3sysbfbrb"
 node_to_replace = NodePath("..")
 
-[node name="Exit" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("button")]
+[node name="Exit" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("button") groups=["menu_sound"]]
 layout_mode = 2
 text = "Exit"
 script = ExtResource("2_q52mi")
 button = NodePath(".")
+
+[node name="MenuAudio" type="Node" parent="." unique_id=574311656]
+script = ExtResource("5_lu6yq")
+SOUNDS = Array[AudioStream]([ExtResource("6_q4m8a")])
+HOVER_SOUND = "menu"
+PRESSED_SOUND = "menu"
+FOCUS_SOUND = "menu"
+HOVERED_GROUP = "menu_sound"
+PRESSED_GROUP = "menu_sound"
+FOCUS_ENTERED_GROUP = "menu_sound"

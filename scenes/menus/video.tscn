@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://cr8b5cjkxlwme" path="res://scripts/menu/video/resolution.gd" id="1_mwgru"]
 [ext_resource type="Script" uid="uid://ewed1q5g7x5t" path="res://scripts/menu/video/window_mode.gd" id="2_ijnht"]
 [ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="2_v0341"]
+[ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="4_6q3lv"]
+[ext_resource type="AudioStream" uid="uid://b5i2sb2btnhd2" path="res://audio/sfx/menu.ogg" id="5_61ouy"]
 
 [node name="Video" type="VBoxContainer" unique_id=437949584]
 offset_right = 123.0
@@ -19,15 +21,15 @@ resolution_label = NodePath("Label")
 layout_mode = 2
 text = "Resolution"
 
-[node name="Increase" type="Button" parent="Resolution" unique_id=729654274]
+[node name="Increase" type="Button" parent="Resolution" unique_id=729654274 groups=["menu_sound"]]
 layout_mode = 2
 text = "+"
 
-[node name="Lower" type="Button" parent="Resolution" unique_id=2009884374]
+[node name="Lower" type="Button" parent="Resolution" unique_id=2009884374 groups=["menu_sound"]]
 layout_mode = 2
 text = "-"
 
-[node name="OptionButton" type="OptionButton" parent="." unique_id=1913568032]
+[node name="OptionButton" type="OptionButton" parent="." unique_id=1913568032 groups=["menu_sound"]]
 layout_mode = 2
 selected = 2
 item_count = 3
@@ -39,9 +41,19 @@ popup/item_2/text = "Borderless"
 popup/item_2/id = 1
 script = ExtResource("2_ijnht")
 
-[node name="Back" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("node_to_replace")]
+[node name="Back" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("node_to_replace") groups=["menu_sound"]]
 layout_mode = 2
 text = "Back"
 script = ExtResource("2_v0341")
 scene_file = "uid://egotfpr3iwm"
 node_to_replace = NodePath("..")
+
+[node name="MenuAudio" type="Node" parent="." unique_id=921462664]
+script = ExtResource("4_6q3lv")
+SOUNDS = Array[AudioStream]([ExtResource("5_61ouy")])
+HOVER_SOUND = "menu"
+PRESSED_SOUND = "menu"
+FOCUS_SOUND = "menu"
+HOVERED_GROUP = "menu_sound"
+PRESSED_GROUP = "menu_sound"
+FOCUS_ENTERED_GROUP = "menu_sound"

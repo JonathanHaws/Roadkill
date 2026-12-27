@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bk0edfwcgsddd" path="res://scripts/menu/redirect.gd" id="1_1tatn"]
 [ext_resource type="Script" uid="uid://b3ivfa4dsw0qi" path="res://scripts/menu/volume_adjustment.gd" id="1_rc61o"]
+[ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="3_epo1x"]
+[ext_resource type="AudioStream" uid="uid://b5i2sb2btnhd2" path="res://audio/sfx/menu.ogg" id="4_7306n"]
 
-[node name="Audio" type="VBoxContainer" unique_id=437949584]
+[node name="Audio" type="VBoxContainer" unique_id=437949584 groups=["menu_sound"]]
 offset_right = 209.0
 offset_bottom = 112.0
 
@@ -14,7 +16,7 @@ layout_mode = 2
 layout_mode = 2
 text = "Master"
 
-[node name="HSlider" type="HSlider" parent="Master" unique_id=888830198]
+[node name="HSlider" type="HSlider" parent="Master" unique_id=888830198 groups=["menu_sound"]]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -31,7 +33,7 @@ alignment = 1
 layout_mode = 2
 text = "Music"
 
-[node name="HSlider" type="HSlider" parent="Music" unique_id=1413010204]
+[node name="HSlider" type="HSlider" parent="Music" unique_id=1413010204 groups=["menu_sound"]]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -48,7 +50,7 @@ alignment = 1
 layout_mode = 2
 text = "SFX"
 
-[node name="HSlider" type="HSlider" parent="SFX" unique_id=856648562]
+[node name="HSlider" type="HSlider" parent="SFX" unique_id=856648562 groups=["menu_sound"]]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 4
@@ -57,9 +59,19 @@ value = 100.0
 script = ExtResource("1_rc61o")
 bus_name = "SFX"
 
-[node name="Back" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("node_to_replace")]
+[node name="Back" type="Button" parent="." unique_id=2002106003 node_paths=PackedStringArray("node_to_replace") groups=["menu_sound"]]
 layout_mode = 2
 text = "Back"
 script = ExtResource("1_1tatn")
 scene_file = "uid://egotfpr3iwm"
 node_to_replace = NodePath("..")
+
+[node name="MenuAudio" type="Node" parent="." unique_id=1107356786]
+script = ExtResource("3_epo1x")
+SOUNDS = Array[AudioStream]([ExtResource("4_7306n")])
+HOVER_SOUND = "menu"
+PRESSED_SOUND = "menu"
+FOCUS_SOUND = "menu"
+HOVERED_GROUP = "menu_sound"
+PRESSED_GROUP = "menu_sound"
+FOCUS_ENTERED_GROUP = "menu_sound"

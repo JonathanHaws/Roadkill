@@ -32,7 +32,6 @@ func update_animation(input_vector: Vector3) -> void:
 	if $AnimationPlayer.current_animation != animation:
 		$AnimationPlayer.play(animation, 0)
 
-
 func _on_area_entered(area: Area3D) -> void:
 	#print('test ', area.is_in_group("fatal"))
 	if area.is_in_group("fatal"):
