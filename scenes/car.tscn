@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://fkkdnxpopdpp" path="res://models/car.glb" id="1_c35m8"]
 [ext_resource type="Script" uid="uid://gatr7ch07ykk" path="res://scripts/car/car.gd" id="1_qt2eu"]
+[ext_resource type="AudioStream" uid="uid://ho4rrcejg8lg" path="res://audio/sfx/car/engine.ogg" id="3_50v30"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hmjiv"]
 size = Vector3(3.7439013, 1.5519562, 5.792385)
@@ -16,3 +17,14 @@ script = ExtResource("1_qt2eu")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=88371966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09892321, 0.87693024, -0.3350048)
 shape = SubResource("BoxShape3D_hmjiv")
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="." unique_id=1552341513]
+stream = ExtResource("3_50v30")
+autoplay = true
+bus = &"SFX"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=75013050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9597666, -5.009984)
+light_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
+light_specular = 0.0
+omni_range = 3.327807

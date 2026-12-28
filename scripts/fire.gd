@@ -31,14 +31,14 @@ func _on_exit_button_pressed() -> void:
 	active = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	play_player_state_animation(player_state_exit_animation)
-	animation_player.play(animation_exit_name)
+	animation_player.play(animation_exit_name, 0)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player_body"):
 		active = true
 		body.set_player_transform($PlayerSpot.global_transform)
 		play_player_state_animation(player_state_enter_animation)
-		animation_player.play(animation_enter_name)
+		animation_player.play(animation_enter_name, 0)
 
 func _on_previous_hat_pressed() -> void:
 	var player = get_tree().get_first_node_in_group("player_body")

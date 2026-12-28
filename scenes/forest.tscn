@@ -6,20 +6,20 @@
 [ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_3knxq"]
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
 [ext_resource type="AudioStream" uid="uid://fymt4g5qnwwg" path="res://audio/music/deer.ogg" id="2_dabdc"]
-[ext_resource type="Script" uid="uid://dxwx1vgrlkwg0" path="res://scripts/menu/ui_scale.gd" id="2_ercsu"]
 [ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
 [ext_resource type="Script" uid="uid://cdsnbi1potm48" path="res://scripts/car/cars_spawner.gd" id="5_i1yi8"]
 [ext_resource type="Script" uid="uid://1yh3cqw73njb" path="res://scripts/components/scene_spawner.gd" id="5_sek5r"]
 [ext_resource type="PackedScene" uid="uid://c8fp64wsjh56y" path="res://scenes/car.tscn" id="6_sek5r"]
 [ext_resource type="MeshLibrary" uid="uid://d3j81exdr56i8" path="res://shaders/grid_map.meshlib" id="8_qm7rg"]
-[ext_resource type="Script" uid="uid://cu3qpuj8x3o6a" path="res://scenes/level_gateway.gd" id="12_j3csf"]
+[ext_resource type="PackedScene" uid="uid://berupidwk3wyv" path="res://scenes/gateway.tscn" id="13_dabdc"]
 [ext_resource type="PackedScene" uid="uid://48lwmavix4eo" path="res://scenes/fire.tscn" id="14_cf55d"]
 
 [sub_resource type="Environment" id="Environment_hmjiv"]
 ssao_enabled = true
 ssao_radius = 0.35
-ssao_intensity = 4.45
-ssao_power = 4.098121
+ssao_intensity = 10.79
+ssao_power = 1.9118416
+ssao_sharpness = 1.0
 ssao_light_affect = 1.0
 ssao_ao_channel_affect = 1.0
 fog_enabled = true
@@ -33,16 +33,12 @@ volumetric_fog_emission_energy = 0.0
 density = 9.545
 albedo = Color(0.32172784, 0.32172796, 0.32172817, 1)
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_ercsu"]
-height = 4.496338
-radius = 1.3212891
-
 [node name="Node3D" type="Node3D" unique_id=1117837356]
 
 [node name="Wind" type="AudioStreamPlayer" parent="." unique_id=452251083]
 process_mode = 3
 stream = ExtResource("1_dabdc")
-volume_db = -15.0
+volume_db = -10.0
 autoplay = true
 bus = &"SFX"
 
@@ -62,7 +58,6 @@ offset_right = 44.5
 offset_bottom = 40.0
 grow_horizontal = 2
 alignment = 1
-script = ExtResource("2_ercsu")
 
 [node name="Score" type="Label" parent="Score" unique_id=631667824 groups=["score"]]
 layout_mode = 2
@@ -77,10 +72,12 @@ script = ExtResource("2_0nboi")
 environment = SubResource("Environment_hmjiv")
 
 [node name="Player" parent="." unique_id=1290255182 instance=ExtResource("2_yj5dr")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -12.076872, -1.66893e-06, 145.68274)
+transform = Transform3D(0.9702594, 0, -0.24206743, 0, 1, 0, 0.24206743, 0, 0.9702594, -0.3388319, -1.66893e-06, 145.68274)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1723685792]
 transform = Transform3D(0.9026462, -4.571362e-08, 0.43038353, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.469449, 0, 1.7740815, -1.4210855e-14)
+light_color = Color(0.5934, 0.65941, 0.69, 1)
+shadow_enabled = true
 
 [node name="Trees" type="Node3D" parent="." unique_id=363479720]
 transform = Transform3D(0, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, 0, 45.3667, 0.11543685, 3.293133)
@@ -132,14 +129,10 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 2, 0)
 
 [node name="HubSpawn" type="Node3D" parent="." unique_id=156823213 groups=["hub"]]
-transform = Transform3D(0.6619059, 0, -0.749587, 0, 1, 0, 0.749587, 0, 0.6619059, -9.371029, 5.364418e-07, 146.94162)
+transform = Transform3D(0.9961753, 0, 0.08737752, 0, 1, 0, -0.08737752, 0, 0.9961753, -0.2541256, 5.364418e-07, 152.72722)
 
 [node name="Fire" parent="." unique_id=584927212 instance=ExtResource("14_cf55d")]
 transform = Transform3D(-0.13928345, 0, -0.99025255, 0, 1, 0, 0.99025255, 0, -0.13928345, -13.334343, 0, 137.1766)
 
-[node name="Level1Gateway" type="Area3D" parent="." unique_id=494952092]
-script = ExtResource("12_j3csf")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Level1Gateway" unique_id=476280380]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4903307, 1.7400513, 133.2537)
-shape = SubResource("CylinderShape3D_ercsu")
+[node name="Level1Gateway" parent="." unique_id=846714723 instance=ExtResource("13_dabdc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.452992, 0, 133.44798)

@@ -5,10 +5,10 @@ extends CharacterBody3D
 @export var acceleration: float = 40.0
 @export var friction: float = 5.0
 @export var jump_velocity: float = 4.5
-
 @export var current_level: String = "hub"
-
 @export var hats: Array[Node3D] = []
+var falling_time: float = 0.0
+
 func set_hat(hat_index: int) -> void:
 	for hat in hats:
 		hat.visible = false
@@ -22,6 +22,7 @@ func set_player_transform(new_transform: Transform3D) -> void:
 	$Camera3D.restore_initial_transform()
 
 func _ready() -> void:
+	teleport_player_to_spawn_group()
 	set_hat(0)
 	$Area3D.area_entered.connect(_on_area_entered)
 
@@ -51,6 +52,7 @@ func _on_area_entered(area: Area3D) -> void:
 	#print('test ', area.is_in_group("fatal"))
 	if area.is_in_group("fatal"):
 		$AnimationPlayer.play("death")
+		$AnimationPlayer.advance(0.0)
 
 func teleport_player_to_spawn_group(group: String = "hub") -> void:
 	#print(group)
@@ -108,7 +110,16 @@ func _physics_process(delta: float) -> void:
 	
 	elif Input.is_action_just_pressed("jump"):
 		velocity.y = jump_velocity
+		$Audio/Jump.play_random_child()
 
 	move_and_slide()
+	
+	if not is_on_floor():
+		falling_time += delta
+	else:
+		if falling_time > 0.2:
+			$Audio/Land.play_random_child()
+		falling_time = 0.0
+
 	
 	update_animation(direction)

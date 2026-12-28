@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://brkri1rt6bmnm" path="res://scripts/fire.gd" id="1_52nqi"]
 [ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_xqmqg"]
+[ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="3_txieb"]
+[ext_resource type="AudioStream" uid="uid://b5i2sb2btnhd2" path="res://audio/sfx/menu.ogg" id="4_4l61p"]
+[ext_resource type="Script" uid="uid://cv47vgnoxb2ac" path="res://scripts/menu/hover_scale.gd" id="5_10wrr"]
 
 [sub_resource type="Animation" id="Animation_g5mbl"]
 length = 0.001
@@ -87,6 +90,7 @@ _data = {
 radius = 2.9082031
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hmjiv"]
+height = 0.21008301
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycex8"]
 albedo_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
@@ -95,6 +99,60 @@ albedo_color = Color(0.39308554, 0.3930855, 0.39308548, 1)
 size = Vector3(0.4, 1.015, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_ycex8"]
+
+[sub_resource type="Gradient" id="Gradient_txieb"]
+offsets = PackedFloat32Array(0.24886878, 0.3122172, 0.54298645, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.8276504, 0.4951865, 0.34979174, 1, 0.031832695, 0.019045621, 0.013453513, 0.038461506, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ccn74"]
+gradient = SubResource("Gradient_txieb")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w2ruu"]
+transparency = 1
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = SubResource("GradientTexture2D_ccn74")
+albedo_texture_force_srgb = true
+emission_enabled = true
+emission = Color(0.9, 0.4464, 0.25199997, 1)
+emission_energy_multiplier = 3.2
+billboard_mode = 2
+billboard_keep_scale = true
+
+[sub_resource type="Curve" id="Curve_dfcgi"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7446808, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_3ni1l"]
+curve = SubResource("Curve_dfcgi")
+
+[sub_resource type="Gradient" id="Gradient_4l61p"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_10wrr"]
+gradient = SubResource("Gradient_4l61p")
+
+[sub_resource type="Curve" id="Curve_4l61p"]
+_data = [Vector2(0, 0.8426966), 0.0, -0.754414, 0, 0, Vector2(1, 0.21348321), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_22srs"]
+curve = SubResource("Curve_4l61p")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vwot8"]
+emission_shape_scale = Vector3(0.1, 0.1, 0.1)
+emission_shape = 1
+emission_sphere_radius = 1.0
+gravity = Vector3(0, 0.5, 0)
+radial_accel_min = -6.1000023
+radial_accel_max = -2.2351742e-06
+scale_curve = SubResource("CurveTexture_22srs")
+color_ramp = SubResource("GradientTexture1D_10wrr")
+alpha_curve = SubResource("CurveTexture_3ni1l")
+
+[sub_resource type="QuadMesh" id="QuadMesh_hmjiv"]
+size = Vector2(0.2, 0.2)
 
 [node name="Fire" type="Area3D" unique_id=584927212 node_paths=PackedStringArray("camera", "exit_button", "previous_hat_button", "next_hat_button")]
 script = ExtResource("1_52nqi")
@@ -140,17 +198,17 @@ layout_mode = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="Button" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=655928252]
+[node name="Button" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=655928252 groups=["menu_sound"]]
 layout_mode = 2
 theme = ExtResource("2_xqmqg")
 text = "Previous Hat"
 
-[node name="Button2" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=1158070516]
+[node name="Button2" type="Button" parent="Control/VBoxContainer/HBoxContainer2" unique_id=1158070516 groups=["menu_sound"]]
 layout_mode = 2
 theme = ExtResource("2_xqmqg")
 text = "Next Hat"
 
-[node name="Exit" type="Button" parent="Control/VBoxContainer" unique_id=2103880580]
+[node name="Exit" type="Button" parent="Control/VBoxContainer" unique_id=2103880580 groups=["menu_sound"]]
 layout_mode = 2
 theme = ExtResource("2_xqmqg")
 text = "Exit Customization"
@@ -160,23 +218,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41879463, 0.67718506, 0.269
 shape = SubResource("CylinderShape3D_xqmqg")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1670693741]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8392161, 0)
+transform = Transform3D(0.595, 0, 0, 0, 0.595, 0, 0, 0, 0.595, 0, 0.055742383, 0)
 mesh = SubResource("CylinderMesh_hmjiv")
 surface_material_override/0 = SubResource("StandardMaterial3D_ycex8")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=971935611]
-transform = Transform3D(-0.87648827, 0.024312325, -0.48080894, 0, 0.99872404, 0.050500937, 0.48142323, 0.04426348, -0.8753699, -2.4604678, 0.81406647, -5.360606)
+transform = Transform3D(-0.59442496, 0.10697621, -0.7970038, 0, 0.991112, 0.13302998, 0.8041511, 0.07907634, -0.5891417, -4.9728346, 1.1188942, -4.3264875)
 fov = 13.3
 
 [node name="PlayerSpot" type="Node3D" parent="." unique_id=1466910837]
-transform = Transform3D(0.7193398, 0, 0.6946584, 0, 1, 0, -0.6946584, 0, 0.7193398, 0.974, -0.01, -0.156)
+transform = Transform3D(0.25037995, 0, 0.96814764, 0, 1, 0, -0.96814764, 0, 0.25037995, -0.496, -0.01, -1.566)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerSpot" unique_id=1224387572]
+[node name="PlayerPlaceholder" type="MeshInstance3D" parent="PlayerSpot" unique_id=1224387572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, 0)
 visible = false
 mesh = SubResource("BoxMesh_52nqi")
 
-[node name="Ground" type="MeshInstance3D" parent="." unique_id=845385756]
+[node name="GroundPalceholder" type="MeshInstance3D" parent="." unique_id=845385756]
 transform = Transform3D(15.865, 0, 0, 0, 15.865, 0, 0, 0, 15.865, 0, 0, 0)
 visible = false
 mesh = SubResource("PlaneMesh_ycex8")
+
+[node name="MenuAudio" type="Node" parent="." unique_id=1075810501]
+script = ExtResource("3_txieb")
+SOUNDS = Array[AudioStream]([ExtResource("4_4l61p")])
+HOVER_SOUND = "menu"
+PRESSED_SOUND = "menu"
+FOCUS_SOUND = "menu"
+HOVERED_GROUP = "menu_sound"
+PRESSED_GROUP = "menu_sound"
+FOCUS_ENTERED_GROUP = "menu_sound"
+
+[node name="MenuHoverTransform" type="Node" parent="." unique_id=2107452057]
+script = ExtResource("5_10wrr")
+hover_ui = "menu_sound"
+
+[node name="FireParticles" type="GPUParticles3D" parent="." unique_id=341010222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16301745, 0)
+material_override = SubResource("StandardMaterial3D_w2ruu")
+amount = 512
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_vwot8")
+draw_pass_1 = SubResource("QuadMesh_hmjiv")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="FireParticles" unique_id=483285874]
+light_color = Color(0.9019608, 0.44705883, 0.2509804, 1)
+light_energy = 5.0
+light_specular = 0.0

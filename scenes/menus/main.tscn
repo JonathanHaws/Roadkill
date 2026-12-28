@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://b5mhyos4qc7r2" path="res://scripts/menu/pause/restart.gd" id="2_tjt80"]
 [ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="5_lu6yq"]
 [ext_resource type="AudioStream" uid="uid://b5i2sb2btnhd2" path="res://audio/sfx/menu.ogg" id="6_q4m8a"]
+[ext_resource type="Script" uid="uid://cv47vgnoxb2ac" path="res://scripts/menu/hover_scale.gd" id="7_q4m8a"]
 
 [node name="Main" type="VBoxContainer" unique_id=437949584]
 offset_right = 144.0
@@ -57,3 +58,7 @@ FOCUS_SOUND = "menu"
 HOVERED_GROUP = "menu_sound"
 PRESSED_GROUP = "menu_sound"
 FOCUS_ENTERED_GROUP = "menu_sound"
+
+[node name="MenuHoverTransform" type="Node" parent="." unique_id=1698896461]
+script = ExtResource("7_q4m8a")
+hover_ui = "menu_sound"
