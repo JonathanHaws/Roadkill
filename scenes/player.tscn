@@ -362,7 +362,7 @@ height = 1.4389648
 [node name="Player" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh", "hats") groups=["player_body"]]
 script = ExtResource("1_qhqgy")
 mesh = NodePath("Mesh")
-hats = [NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/BritishTopHat"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Cone"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/RussianHat")]
+hats = [NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/England"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Japan"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Russia")]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2142168975]
 visible = false
@@ -466,7 +466,7 @@ bus = &"SFX"
 
 [node name="deer" parent="Mesh" unique_id=452570159 instance=ExtResource("1_3vyb7")]
 
-[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=814144781]
+[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=775532512]
 autoplay = &"Idle"
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=288886374]
