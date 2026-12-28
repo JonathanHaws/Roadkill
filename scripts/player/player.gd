@@ -38,6 +38,16 @@ func set_player_transform(new_transform: Transform3D) -> void:
 	$Camera3D.restore_initial_transform()
 
 func _ready() -> void:
+	
+	#for testing
+	Save.data.clear()
+	Save.save_game()
+	
+	Save.data["England"] = true
+	#Save.data["Russia"] = true
+	#Save.data["Japan"] = true
+	Save.save_game()
+	
 	teleport_player_to_spawn_group()
 	set_hat("none")
 	$Area3D.area_entered.connect(_on_area_entered)
