@@ -415,12 +415,20 @@ func create_post_process_color_rect() -> void:
 	post_process_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var material = ShaderMaterial.new()
 	material.shader = preload("res://shaders/post_processing.gdshader")
-	#material.set_shader_parameter("lut_texture_1", preload("res://textures/post_process/lut.png"))
+	material.set_shader_parameter("lut_texture_1", preload("res://textures/lut.png"))
+	material.set_shader_parameter("lut_enabled", true)
+	material.set_shader_parameter("lut_strength", 0.5)
+	
+	
 	material.set_shader_parameter("grain_texture", preload("res://textures/grain_texture.tres"))
 	post_process_rect.material = material
 	layer.add_child(post_process_rect)
 
 func _post_process_process() -> void:
+	#if Input.is_action_just_pressed("toggle_post_process"): for seeing difference
+		#print("toggling")
+		#post_process_rect.visible = not post_process_rect.visible
+	
 	if not post_process_rect.material: return
 	post_process_rect.material.set_shader_parameter("realtime", Time.get_ticks_msec() / 1000.0)
 
