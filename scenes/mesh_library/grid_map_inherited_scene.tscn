@@ -7,8 +7,9 @@ size = Vector3(2.6006775, 7.555794, 3.0967255)
 
 [node name="grid_map" unique_id=1458830339 instance=ExtResource("1_u3h8q")]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cone" parent_id_path=PackedInt32Array(537963177) index="0" unique_id=500105402]
+[node name="StaticBody3D" type="StaticBody3D" parent="Tree" parent_id_path=PackedInt32Array(519917293) index="0" unique_id=500105402]
+transform = Transform3D(1, 0, 0, 0, 1.3417459, 0, 0, 0, 1, 0, -2.6834917, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cone/StaticBody3D" index="0" unique_id=872166044]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Tree/StaticBody3D" index="0" unique_id=872166044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012924194, 3.8551066, 0.031684875)
 shape = SubResource("BoxShape3D_hmjiv")

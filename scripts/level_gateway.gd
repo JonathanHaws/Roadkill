@@ -11,12 +11,13 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 func activate_group() -> void:
+	
+	for level in get_tree().get_nodes_in_group(GROUP):	
+		if level.has_method("spawn"):
+			level.spawn()
+	
 	if is_instance_valid(player):
 		player.teleport_player_to_spawn_group(GROUP)
-
-	for level in get_tree().get_nodes_in_group(GROUP):
-		if level.has_method("activate_level"):
-			level.activate_level()
 
 func _on_body_entered(body: Node3D) -> void:
 	if not body.is_in_group("player_body"): return

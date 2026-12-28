@@ -7,15 +7,13 @@
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
 [ext_resource type="AudioStream" uid="uid://fymt4g5qnwwg" path="res://audio/music/deer.ogg" id="2_dabdc"]
 [ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
-[ext_resource type="Script" uid="uid://cdsnbi1potm48" path="res://scripts/car/cars_spawner.gd" id="5_i1yi8"]
 [ext_resource type="Script" uid="uid://1yh3cqw73njb" path="res://scripts/components/scene_spawner.gd" id="5_sek5r"]
-[ext_resource type="PackedScene" uid="uid://c8fp64wsjh56y" path="res://scenes/car.tscn" id="6_sek5r"]
-[ext_resource type="MeshLibrary" uid="uid://d3j81exdr56i8" path="res://shaders/grid_map.meshlib" id="8_qm7rg"]
 [ext_resource type="PackedScene" uid="uid://berupidwk3wyv" path="res://scenes/gateway.tscn" id="13_dabdc"]
 [ext_resource type="PackedScene" uid="uid://48lwmavix4eo" path="res://scenes/fire.tscn" id="14_cf55d"]
 [ext_resource type="ArrayMesh" uid="uid://bsllqen1akohv" path="res://models/hats/japan.tres" id="14_di0nb"]
 [ext_resource type="ArrayMesh" uid="uid://412xrkcq15s5" path="res://models/hats/russia.tres" id="14_pyn53"]
 [ext_resource type="ArrayMesh" uid="uid://doujmohjmqu5x" path="res://models/hats/england.tres" id="14_uwbj1"]
+[ext_resource type="PackedScene" uid="uid://bddnxp14mkyeh" path="res://scenes/levels/england.tscn" id="17_uwbj1"]
 
 [sub_resource type="Environment" id="Environment_hmjiv"]
 ssao_enabled = true
@@ -31,10 +29,6 @@ fog_density = 0.5
 fog_depth_curve = 0.7071067
 volumetric_fog_density = 0.0
 volumetric_fog_emission_energy = 0.0
-
-[sub_resource type="FogMaterial" id="FogMaterial_hmjiv"]
-density = 9.545
-albedo = Color(0.32172784, 0.32172796, 0.32172817, 1)
 
 [node name="Node3D" type="Node3D" unique_id=1117837356]
 
@@ -74,9 +68,6 @@ script = ExtResource("2_0nboi")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155551030]
 environment = SubResource("Environment_hmjiv")
 
-[node name="Player" parent="." unique_id=1290255182 instance=ExtResource("2_yj5dr")]
-transform = Transform3D(0.9702594, 0, -0.24206743, 0, 1, 0, 0.24206743, 0, 0.9702594, -0.3388319, -1.66893e-06, 145.68274)
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1723685792]
 transform = Transform3D(0.9026462, -4.571362e-08, 0.43038353, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.469449, 0, 1.7740815, -1.4210855e-14)
 light_color = Color(0.5934, 0.65941, 0.69, 1)
@@ -85,79 +76,56 @@ shadow_enabled = true
 [node name="Trees" type="Node3D" parent="." unique_id=363479720]
 transform = Transform3D(0, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, 0, 45.3667, 0.11543685, 3.293133)
 
-[node name="Level1" type="Node3D" parent="." unique_id=1943114392 groups=["level_1"]]
-transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -8.742277e-08, -9.429304, 0.09471035, -0.86822265)
-
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1629680330]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79602385, 5.0200095, 0)
 light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
 light_energy = 6.18
 omni_range = 11.215125
 
+[node name="ActiveLevels" type="Node3D" parent="." unique_id=1916146683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -128)
+
+[node name="Level1" type="Node3D" parent="ActiveLevels" unique_id=1943114392 groups=["level_1"]]
+transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -8.742277e-08, 0, 0, 0)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("17_uwbj1")])
+
 [node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045538306, 0, 0.08091688)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0077224, 0, 140.31793)
 
-[node name="FogVolume" type="FogVolume" parent="forest" unique_id=593136502]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.31533, 3.5648804, -1.0852051)
-visible = false
-size = Vector3(2, 9.129761, 12.397949)
-material = SubResource("FogMaterial_hmjiv")
+[node name="Player" parent="forest" unique_id=1290255182 instance=ExtResource("2_yj5dr")]
+transform = Transform3D(0.9451609, 0, 0.3266049, 0, 1, 0, -0.3266049, 0, 0.9451609, 3.637643, 4.7683716e-07, 7.5935564)
 
-[node name="Level1CarsSpawner" type="Node3D" parent="." unique_id=1330891506 node_paths=PackedStringArray("car_spawners") groups=["level_1"]]
-transform = Transform3D(0, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 0, 45.3667, 0.11543685, -0.8682222)
-script = ExtResource("5_i1yi8")
-car_spawners = [NodePath("CarSpawner"), NodePath("CarSpawner2"), NodePath("CarSpawner3")]
+[node name="Fire" parent="forest" unique_id=584927212 instance=ExtResource("14_cf55d")]
+transform = Transform3D(-0.13928345, 0, -0.99025255, 0, 1, 0, 0.99025255, 0, -0.13928345, -11.32662, -0.025087178, -3.141327)
 
-[node name="CarSpawner" type="Node3D" parent="Level1CarsSpawner" unique_id=1366075551]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
-script = ExtResource("5_sek5r")
-scenes = Array[PackedScene]([ExtResource("6_sek5r")])
+[node name="HubSpawn" type="Node3D" parent="forest" unique_id=156823213 groups=["hub"]]
+transform = Transform3D(0.83714044, 0, 0.546988, 0, 1, 0, -0.546988, 0, 0.83714044, 4.6066136, 5.364418e-07, 6.8907824)
 
-[node name="CarSpawner2" type="Node3D" parent="Level1CarsSpawner" unique_id=1588051058]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 4.3, 0, 0)
-script = ExtResource("5_sek5r")
-scenes = Array[PackedScene]([ExtResource("6_sek5r")])
+[node name="Gateways" type="Node3D" parent="." unique_id=824127061]
+transform = Transform3D(0.3312959, 0, 0.9435269, 0, 1, 0, -0.9435269, 0, 0.3312959, -7.0294333, 0, 139.14713)
 
-[node name="CarSpawner3" type="Node3D" parent="Level1CarsSpawner" unique_id=34088732]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, -4.3, 0, 0)
-script = ExtResource("5_sek5r")
-scenes = Array[PackedScene]([ExtResource("6_sek5r")])
+[node name="EnglandGateway" parent="Gateways" unique_id=846714723 instance=ExtResource("13_dabdc")]
+transform = Transform3D(0.76882064, 0, 0.6394644, 0, 1, 0, -0.6394644, 0, 0.76882064, 8.330699, 0, -3.8081174)
 
-[node name="GridMap" type="GridMap" parent="." unique_id=638478239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-mesh_library = ExtResource("8_qm7rg")
-data = {
-"cells": PackedInt32Array(21, 65531, 0, 20, 65531, 0, 19, 65531, 0, 18, 65531, 0, 17, 65531, 0, 16, 65531, 0, 15, 65531, 0, 14, 65531, 0, 13, 65531, 0, 12, 65531, 0, 11, 65531, 0, 10, 65531, 0, 9, 65531, 0, 8, 65531, 0, 7, 65531, 0, 6, 65531, 0, 5, 65531, 0, 4, 65531, 0, 3, 65531, 0, 2, 65531, 0, 1, 65531, 0, 0, 65531, 0, 65535, 65531, 0, 65534, 65531, 0, 65533, 65531, 0, 65532, 65531, 0, 65531, 65531, 0, 65530, 65531, 0, 21, 3, 0, 20, 3, 0, 19, 3, 0, 18, 3, 0, 17, 3, 0, 16, 3, 0, 15, 3, 0, 14, 3, 0, 13, 3, 0, 12, 3, 0, 11, 3, 0, 10, 3, 0, 9, 3, 0, 8, 3, 0, 7, 3, 0, 6, 3, 0, 5, 3, 0, 4, 3, 0, 3, 3, 0, 2, 3, 0, 1, 3, 0, 0, 3, 0, 65535, 3, 0, 65534, 3, 0, 65533, 3, 0, 65532, 3, 0, 65531, 3, 0, 65530, 3, 0, 131086, 65525, 0, 131095, 65526, 0, 131073, 65522, 0, 131088, 10, 0, 131074, 11, 0, 196596, 8, 0, 131097, 12, 0, 131083, 12, 0, 131080, 65523, 0, 196602, 65524, 0, 131091, 65524, 0)
-}
-metadata/_editor_floor_ = Vector3(0, 2, 0)
-
-[node name="HubSpawn" type="Node3D" parent="." unique_id=156823213 groups=["hub"]]
-transform = Transform3D(0.9961753, 0, 0.08737752, 0, 1, 0, -0.08737752, 0, 0.9961753, -0.2541256, 5.364418e-07, 152.72722)
-
-[node name="Fire" parent="." unique_id=584927212 instance=ExtResource("14_cf55d")]
-transform = Transform3D(-0.13928345, 0, -0.99025255, 0, 1, 0, 0.99025255, 0, -0.13928345, -13.334343, 0, 137.1766)
-
-[node name="EnglandGateway" parent="." unique_id=846714723 instance=ExtResource("13_dabdc")]
-transform = Transform3D(0.81551886, 0, 0.57873046, 0, 1, 0, -0.57873046, 0, 0.81551886, 7.2973456, -0.3130356, 133.22865)
-
-[node name="England" type="MeshInstance3D" parent="EnglandGateway" unique_id=628346019]
+[node name="England" type="MeshInstance3D" parent="Gateways/EnglandGateway" unique_id=628346019]
 transform = Transform3D(3.6698349, 0, -2.6042871, 0, 4.5, 0, 2.6042871, 0, 3.6698349, 0.07451367, 2.5416946, -0.10500104)
 mesh = ExtResource("14_uwbj1")
 
-[node name="RussiaGateway" parent="." unique_id=195220489 instance=ExtResource("13_dabdc")]
-transform = Transform3D(0.9462703, 0, 0.32337657, 0, 1, 0, -0.32337657, 0, 0.9462703, 9.190588, -0.3130356, 135.96925)
+[node name="RussiaGateway" parent="Gateways" unique_id=195220489 instance=ExtResource("13_dabdc")]
+transform = Transform3D(0.9462703, 0, 0.32337657, 0, 1, 0, -0.32337657, 0, 0.9462703, 10.830008, 0, -0.83641934)
 LABEL_TEXT = "Level 2
 Russia"
 
-[node name="Russia" type="MeshInstance3D" parent="RussiaGateway" unique_id=2018120979]
+[node name="Russia" type="MeshInstance3D" parent="Gateways/RussiaGateway" unique_id=2018120979]
 transform = Transform3D(-1.1678135, 0, 4.345827, 0, 4.5, 0, -4.345827, 0, -1.1678135, 0.00093489885, 2.2384732, -0.086343765)
 mesh = ExtResource("14_pyn53")
 
-[node name="JapanGateway" parent="." unique_id=2135672389 instance=ExtResource("13_dabdc")]
-transform = Transform3D(0.9913777, 0, 0.1310349, 0, 1, 0, -0.1310349, 0, 0.9913777, 10.18067, -0.3130356, 138.9167)
+[node name="JapanGateway" parent="Gateways" unique_id=2135672389 instance=ExtResource("13_dabdc")]
+transform = Transform3D(0.9770608, 0, 0.21296047, 0, 1, 0, -0.21296047, 0, 0.9770608, 11.934607, 0, 2.64059)
 LABEL_TEXT = "Level 3
 Japan"
 
-[node name="Japan" type="MeshInstance3D" parent="JapanGateway" unique_id=474442333]
+[node name="Japan" type="MeshInstance3D" parent="Gateways/JapanGateway" unique_id=474442333]
 transform = Transform3D(0.1746732, 0, 4.496609, 0, 4.5, 0, -4.496609, 0, 0.1746732, -0.053429604, 2.3676453, -0.044281006)
 mesh = ExtResource("14_di0nb")

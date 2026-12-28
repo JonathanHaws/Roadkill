@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://berupidwk3wyv"]
 
-[ext_resource type="Script" uid="uid://cu3qpuj8x3o6a" path="res://scenes/level_gateway.gd" id="1_4o2r5"]
+[ext_resource type="Script" uid="uid://cu3qpuj8x3o6a" path="res://scripts/level_gateway.gd" id="1_4o2r5"]
 [ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_2oa2i"]
 [ext_resource type="PackedScene" uid="uid://bwxyvk5rwc3nw" path="res://models/snow_man.glb" id="3_2oa2i"]
 
