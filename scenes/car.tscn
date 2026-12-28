@@ -7,8 +7,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hmjiv"]
 size = Vector3(3.7439013, 1.5519562, 5.792385)
 
-[node name="Car" type="Node3D" unique_id=1397095351 groups=["car"]]
+[node name="Car" type="Node3D" unique_id=1397095351 node_paths=PackedStringArray("body_mesh") groups=["car"]]
 script = ExtResource("1_qt2eu")
+body_mesh = NodePath("car/Cube")
+colors = Array[Color]([Color(0.5370113, 0.5370113, 0.5370113, 1), Color(0.63, 0.50232, 0.3906, 1), Color(0.43024394, 0.21684745, 0.26041532, 1), Color(0.21658483, 0.39008942, 0.25962564, 1), Color(0.1584723, 0.15847233, 0.1584723, 1)])
 
 [node name="car" parent="." unique_id=113846916 instance=ExtResource("1_c35m8")]
 
@@ -28,3 +30,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9597666, -5.009984)
 light_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
 light_specular = 0.0
 omni_range = 3.327807
+
+[editable path="car"]
