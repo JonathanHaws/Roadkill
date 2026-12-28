@@ -9,11 +9,27 @@ extends CharacterBody3D
 @export var hats: Array[Node3D] = []
 var falling_time: float = 0.0
 
-func set_hat(hat_index: int) -> void:
+func get_hat(direction: int = 0) -> String:
+	var index := -1
+	for i in range(hats.size()):
+		if hats[i].visible:
+			index = i
+			break
+
+	for i in range(hats.size() + 1):
+		index = posmod(index + direction + 1, hats.size() + 1) - 1
+		if index == -1 or Save.data.has(hats[index].name):
+			if index == -1:
+				return "none"
+			return str(hats[index].name)
+	return "none"
+	
+func set_hat(hat_name: String) -> void:
 	for hat in hats:
 		hat.visible = false
-	if hat_index < 0 or hat_index >= hats.size(): return
-	hats[hat_index].visible = true
+		if hat.name == hat_name and Save.data.has(hat.name):
+			hat.visible = true
+
 
 func set_player_transform(new_transform: Transform3D) -> void:
 	global_transform = new_transform
@@ -23,7 +39,7 @@ func set_player_transform(new_transform: Transform3D) -> void:
 
 func _ready() -> void:
 	teleport_player_to_spawn_group()
-	set_hat(0)
+	set_hat("none")
 	$Area3D.area_entered.connect(_on_area_entered)
 
 func is_in_uninterruptible_animation() -> bool:
@@ -56,6 +72,11 @@ func _on_area_entered(area: Area3D) -> void:
 
 func teleport_player_to_spawn_group(group: String = "hub") -> void:
 	#print(group)
+	
+	if group == "hub":
+		for node in get_tree().get_nodes_in_group("level"):
+			node.queue_free()
+	
 	
 	var spawn = get_tree().get_first_node_in_group(group)	
 	if spawn == null: return

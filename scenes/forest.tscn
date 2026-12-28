@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://ca5651pikyv37"]
 
-[ext_resource type="AudioStream" uid="uid://bdkwelvcbewbw" path="res://audio/sfx/wind.ogg" id="1_dabdc"]
 [ext_resource type="PackedScene" uid="uid://ba5ny306y4gbj" path="res://models/forest.glb" id="1_xijx7"]
-[ext_resource type="Script" uid="uid://ddsakl6mkgqgc" path="res://scripts/menu/score.gd" id="2_0nboi"]
-[ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_3knxq"]
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
-[ext_resource type="AudioStream" uid="uid://fymt4g5qnwwg" path="res://audio/music/deer.ogg" id="2_dabdc"]
 [ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
+[ext_resource type="PackedScene" uid="uid://321rquhnblv3" path="res://scenes/levels/russia.tscn" id="4_ercsu"]
+[ext_resource type="PackedScene" uid="uid://bv25p8fhihqwv" path="res://scenes/levels/japan.tscn" id="5_j3csf"]
 [ext_resource type="Script" uid="uid://1yh3cqw73njb" path="res://scripts/components/scene_spawner.gd" id="5_sek5r"]
 [ext_resource type="PackedScene" uid="uid://berupidwk3wyv" path="res://scenes/gateway.tscn" id="13_dabdc"]
 [ext_resource type="PackedScene" uid="uid://48lwmavix4eo" path="res://scenes/fire.tscn" id="14_cf55d"]
@@ -32,37 +30,6 @@ volumetric_fog_emission_energy = 0.0
 
 [node name="Node3D" type="Node3D" unique_id=1117837356]
 
-[node name="Wind" type="AudioStreamPlayer" parent="." unique_id=452251083]
-process_mode = 3
-stream = ExtResource("1_dabdc")
-volume_db = -10.0
-autoplay = true
-bus = &"SFX"
-
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=768530779]
-process_mode = 3
-stream = ExtResource("2_dabdc")
-volume_db = -15.0
-autoplay = true
-bus = &"Music"
-
-[node name="Score" type="HBoxContainer" parent="." unique_id=1489015313]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -44.5
-offset_right = 44.5
-offset_bottom = 40.0
-grow_horizontal = 2
-alignment = 1
-
-[node name="Score" type="Label" parent="Score" unique_id=631667824 groups=["score"]]
-layout_mode = 2
-theme = ExtResource("2_3knxq")
-text = "SCORE"
-horizontal_alignment = 1
-script = ExtResource("2_0nboi")
-
 [node name="Pause" parent="." unique_id=1963634754 instance=ExtResource("2_bgcxa")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155551030]
@@ -85,10 +52,20 @@ omni_range = 11.215125
 [node name="ActiveLevels" type="Node3D" parent="." unique_id=1916146683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -128)
 
-[node name="Level1" type="Node3D" parent="ActiveLevels" unique_id=1943114392 groups=["level_1"]]
+[node name="England" type="Node3D" parent="ActiveLevels" unique_id=1943114392 groups=["england"]]
 transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -8.742277e-08, 0, 0, 0)
 script = ExtResource("5_sek5r")
 scenes = Array[PackedScene]([ExtResource("17_uwbj1")])
+
+[node name="Russia" type="Node3D" parent="ActiveLevels" unique_id=1399416544 groups=["russia"]]
+transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -8.742277e-08, 0, 0, 0)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("4_ercsu")])
+
+[node name="Japan" type="Node3D" parent="ActiveLevels" unique_id=1503378075 groups=["japan"]]
+transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -8.742277e-08, 0, 0, 0)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("5_j3csf")])
 
 [node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0077224, 0, 140.31793)
@@ -107,6 +84,7 @@ transform = Transform3D(0.3312959, 0, 0.9435269, 0, 1, 0, -0.9435269, 0, 0.33129
 
 [node name="EnglandGateway" parent="Gateways" unique_id=846714723 instance=ExtResource("13_dabdc")]
 transform = Transform3D(0.76882064, 0, 0.6394644, 0, 1, 0, -0.6394644, 0, 0.76882064, 8.330699, 0, -3.8081174)
+GROUP = "england"
 
 [node name="England" type="MeshInstance3D" parent="Gateways/EnglandGateway" unique_id=628346019]
 transform = Transform3D(3.6698349, 0, -2.6042871, 0, 4.5, 0, 2.6042871, 0, 3.6698349, 0.07451367, 2.5416946, -0.10500104)
@@ -114,6 +92,8 @@ mesh = ExtResource("14_uwbj1")
 
 [node name="RussiaGateway" parent="Gateways" unique_id=195220489 instance=ExtResource("13_dabdc")]
 transform = Transform3D(0.9462703, 0, 0.32337657, 0, 1, 0, -0.32337657, 0, 0.9462703, 10.830008, 0, -0.83641934)
+GROUP = "russia"
+PREREQUISITE_KEY = "England"
 LABEL_TEXT = "Level 2
 Russia"
 
@@ -123,6 +103,8 @@ mesh = ExtResource("14_pyn53")
 
 [node name="JapanGateway" parent="Gateways" unique_id=2135672389 instance=ExtResource("13_dabdc")]
 transform = Transform3D(0.9770608, 0, 0.21296047, 0, 1, 0, -0.21296047, 0, 0.9770608, 11.934607, 0, 2.64059)
+GROUP = "japan"
+PREREQUISITE_KEY = "Russia"
 LABEL_TEXT = "Level 3
 Japan"
 

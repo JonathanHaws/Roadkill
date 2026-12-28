@@ -1,13 +1,17 @@
 extends Label
-var score: int = 0
+@export var countdown: float = 60.0
+var timer: float = 0.0
 
 func update_label() -> void:
-	text = "SCORE - " + str(score)
+	text = "SURVIVE! - " + str(ceil(timer))
 
 func _ready() -> void:
+	timer = countdown
 	update_label()
 
 func _process(_delta: float) -> void:
+	# countdown
+	timer = maxf(timer - _delta, 0.0)
 	update_label()
 
 	#hide if in hub

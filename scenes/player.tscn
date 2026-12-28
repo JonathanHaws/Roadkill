@@ -3,8 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://bcyngdrqignib" path="res://models/deer.glb" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cb280o7nchelp" path="res://scripts/camera/third_person_camera.gd" id="1_g2els"]
 [ext_resource type="Script" uid="uid://d3ewbu388240i" path="res://scripts/player/player.gd" id="1_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://bdkwelvcbewbw" path="res://audio/sfx/wind.ogg" id="2_jej6c"]
 [ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="2_qlg0r"]
 [ext_resource type="AudioStream" uid="uid://bqoeht6vb8tb3" path="res://audio/sfx/movement/jump.ogg" id="3_d2wvv"]
+[ext_resource type="AudioStream" uid="uid://fymt4g5qnwwg" path="res://audio/music/deer.ogg" id="3_f1ej7"]
 [ext_resource type="AudioStream" uid="uid://82ssdirx6wao" path="res://audio/sfx/movement/land.ogg" id="3_y4r1p"]
 [ext_resource type="AudioStream" uid="uid://lme1ta6eq5y3" path="res://audio/sfx/movement/steps/snow_step_1.ogg" id="5_smehm"]
 [ext_resource type="AudioStream" uid="uid://bw7lqks7r24v" path="res://audio/sfx/car/crashes/crash_1.ogg" id="5_ur7pv"]
@@ -370,6 +372,20 @@ libraries/ = SubResource("AnimationLibrary_tuyoq")
 [node name="Audio" type="Node3D" parent="." unique_id=521629098]
 
 [node name="AudioListener3D" type="AudioListener3D" parent="Audio" unique_id=236485583]
+
+[node name="Wind" type="AudioStreamPlayer" parent="Audio" unique_id=467518424]
+process_mode = 3
+stream = ExtResource("2_jej6c")
+volume_db = -10.0
+autoplay = true
+bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer" parent="Audio" unique_id=829580007]
+process_mode = 3
+stream = ExtResource("3_f1ej7")
+volume_db = -15.0
+autoplay = true
+bus = &"Music"
 
 [node name="Jump" type="Node" parent="Audio" unique_id=98502620]
 script = ExtResource("2_qlg0r")

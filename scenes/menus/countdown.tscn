@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dutxr4hj23kum"]
+
+[ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="1_wvj8e"]
+[ext_resource type="Script" uid="uid://ddsakl6mkgqgc" path="res://scripts/menu/countdown.gd" id="2_thhvr"]
+
+[node name="Countdown" type="HBoxContainer" unique_id=706848696]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -44.5
+offset_right = 44.5
+offset_bottom = 40.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="Countdown" type="Label" parent="." unique_id=1613145930]
+layout_mode = 2
+theme = ExtResource("1_wvj8e")
+text = "SCORE"
+horizontal_alignment = 1
+script = ExtResource("2_thhvr")

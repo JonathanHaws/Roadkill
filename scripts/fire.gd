@@ -42,12 +42,10 @@ func _on_body_entered(body: Node3D) -> void:
 
 func _on_previous_hat_pressed() -> void:
 	var player = get_tree().get_first_node_in_group("player_body")
-	if player == null or not player.has_method("set_hat"): return
-	current_hat = wrapi(current_hat - 1, -1, player.hats.size())
-	player.set_hat(current_hat)
+	if player == null or not player.has_method("get_hat") or not player.has_method("set_hat"): return
+	player.set_hat(player.get_hat(-1))
 
 func _on_next_hat_pressed() -> void:
 	var player = get_tree().get_first_node_in_group("player_body")
-	if player == null or not player.has_method("set_hat"): return
-	current_hat = wrapi(current_hat + 1, -1, player.hats.size())
-	player.set_hat(current_hat)
+	if player == null or not player.has_method("get_hat") or not player.has_method("set_hat"): return
+	player.set_hat(player.get_hat(1))

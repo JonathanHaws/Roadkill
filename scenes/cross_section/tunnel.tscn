@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bkmq4jq2r6c5j"]
+
+[ext_resource type="MeshLibrary" uid="uid://d3j81exdr56i8" path="res://shaders/grid_map.meshlib" id="1_0mkkw"]
+
+[node name="Tunnel" type="Node3D" unique_id=414483167]
+
+[node name="GridMap" type="GridMap" parent="." unique_id=2012724175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh_library = ExtResource("1_0mkkw")
+data = {
+"cells": PackedInt32Array(65531, 0, 655363, 65532, 0, 1048578, 65532, 1, 1048578, 3, 0, 1048578, 3, 1, 1048578, 4, 0, 3, 131067, 0, 1048581, 131067, 1, 1048581, 131067, 2, 655366, 65540, 0, 1441797, 65540, 1, 1441797, 65540, 2, 1441798, 4, 1, 3, 2, 1, 1048580, 0, 0, 1048584, 65534, 0, 1048583, 1, 1, 1441799)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="TreesGridMap" type="GridMap" parent="." unique_id=318287845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh_library = ExtResource("1_0mkkw")
+data = {
+"cells": PackedInt32Array(4, 65535, 3, 4, 65529, 3, 65531, 65535, 655363, 65531, 65534, 655363, 3, 0, 1441792, 65532, 0, 1441792)
+}
+metadata/_editor_floor_ = Vector3(0, 1, 0)

@@ -26,6 +26,7 @@ buses/default_bus_layout="uid://tpglduvk2v5n"
 [autoload]
 
 Config="*uid://b5w0nixdmxloe"
+Save="*uid://bvuva6tqcqm80"
 
 [display]
 
