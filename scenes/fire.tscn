@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://brkri1rt6bmnm" path="res://scripts/fire.gd" id="1_52nqi"]
 [ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_xqmqg"]
-[ext_resource type="AudioStream" uid="uid://82ssdirx6wao" path="res://audio/sfx/movement/land.ogg" id="3_4l61p"]
+[ext_resource type="AudioStream" uid="uid://ce7kq268ihpj0" path="res://audio/sfx/fire.ogg" id="3_10wrr"]
 [ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="3_txieb"]
 [ext_resource type="AudioStream" uid="uid://b5i2sb2btnhd2" path="res://audio/sfx/menu.ogg" id="4_4l61p"]
 [ext_resource type="Script" uid="uid://cv47vgnoxb2ac" path="res://scripts/menu/hover_scale.gd" id="5_10wrr"]
@@ -182,7 +182,7 @@ SOUNDS = Array[AudioStream]([SubResource("AudioStreamMP3_y4r1p")])
 ADD_TO_ROOT = true
 
 [node name="fire" type="AudioStreamPlayer" parent="Audio/Fire" unique_id=715019788]
-stream = ExtResource("3_4l61p")
+stream = ExtResource("3_10wrr")
 pitch_scale = 0.5
 bus = &"SFX"
 

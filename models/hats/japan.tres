@@ -3,7 +3,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i1myd"]
 resource_name = "JapaneseHat"
 cull_mode = 2
-albedo_color = Color(0.56962425, 0.45129865, 0.3896448, 1)
+albedo_color = Color(0.44935688, 0.35601452, 0.3073792, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_h2dhw"]
 _surfaces = [{

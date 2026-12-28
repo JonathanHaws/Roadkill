@@ -4155,6 +4155,24 @@ _subresources={
 }
 },
 "meshes": {
+"deer_America": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/hats/america.tres",
+"save_to_file/path": "uid://5j858wnmv3n3"
+},
+"deer_Antartica": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/hats/antartica.tres",
+"save_to_file/path": "uid://c5m81v0p80s3v"
+},
 "deer_England": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
@@ -4164,6 +4182,15 @@ _subresources={
 "save_to_file/fallback_path": "res://models/hats/england.tres",
 "save_to_file/path": "uid://doujmohjmqu5x"
 },
+"deer_France": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/hats/france.tres",
+"save_to_file/path": "uid://bpa87k2l1o36d"
+},
 "deer_Japan": {
 "generate/lightmap_uv": 0,
 "generate/lods": 0,
@@ -4172,6 +4199,15 @@ _subresources={
 "save_to_file/enabled": true,
 "save_to_file/fallback_path": "res://models/hats/japan.tres",
 "save_to_file/path": "uid://bsllqen1akohv"
+},
+"deer_Mexico": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://models/hats/mexico.tres",
+"save_to_file/path": "uid://doetvo4kfeneq"
 },
 "deer_Russia": {
 "generate/lightmap_uv": 0,

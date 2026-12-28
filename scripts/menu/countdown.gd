@@ -3,7 +3,7 @@ extends Label
 var timer: float = 0.0
 
 func update_label() -> void:
-	text = "SURVIVE! - " + str(ceil(timer))
+	text = "SURVIVE! - " + "%.1f" % timer
 
 func _ready() -> void:
 	timer = countdown
