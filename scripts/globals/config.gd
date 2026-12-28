@@ -405,24 +405,24 @@ func connect_graphics_control(setting: String, toggle_button: CheckButton = null
 
 var post_process_rect: ColorRect
 
-#func create_post_process_color_rect() -> void:
-	#var layer = CanvasLayer.new()
-	#layer.layer = 1000
-	#add_child(layer)
-	#post_process_rect = ColorRect.new()
-	#post_process_rect.add_to_group("post_process_color_rect")
-	#post_process_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	#post_process_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	#var material = ShaderMaterial.new()
-	#material.shader = preload("res://shaders/custom/post_processing.gdshader")
-	##material.set_shader_parameter("lut_texture_1", preload("res://textures/post_process/lut.png"))
-	#material.set_shader_parameter("grain_texture", preload("res://textures/post_process/grain_texture.tres"))
-	#post_process_rect.material = material
-	#layer.add_child(post_process_rect)
+func create_post_process_color_rect() -> void:
+	var layer = CanvasLayer.new()
+	layer.layer = 1000
+	add_child(layer)
+	post_process_rect = ColorRect.new()
+	post_process_rect.add_to_group("post_process_color_rect")
+	post_process_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	post_process_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var material = ShaderMaterial.new()
+	material.shader = preload("res://shaders/post_processing.gdshader")
+	#material.set_shader_parameter("lut_texture_1", preload("res://textures/post_process/lut.png"))
+	material.set_shader_parameter("grain_texture", preload("res://textures/grain_texture.tres"))
+	post_process_rect.material = material
+	layer.add_child(post_process_rect)
 
-#func _post_process_process() -> void:
-	#if not post_process_rect.material: return
-	#post_process_rect.material.set_shader_parameter("realtime", Time.get_ticks_msec() / 1000.0)
+func _post_process_process() -> void:
+	if not post_process_rect.material: return
+	post_process_rect.material.set_shader_parameter("realtime", Time.get_ticks_msec() / 1000.0)
 
 #endregion
 
@@ -646,7 +646,7 @@ func _ready() -> void:
 	load_fps_limit()
 	hidden_cursor_ready()
 	play_animation_by_group("only_on_launch", "game_start_player")
-	#create_post_process_color_rect()
+	create_post_process_color_rect()
 	#_spawn_dev_console()
 	#load_languages()
 	#load_language()
@@ -655,7 +655,7 @@ func _process(_delta):
 	hidden_cursor_process(_delta)
 	poll_for_new_environments_and_load_graphics_settings()
 	_update_time_scale()
-	#_post_process_process()
+	_post_process_process()
 	
 func _input(event):
 	hidden_cursor_input(event)

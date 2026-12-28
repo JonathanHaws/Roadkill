@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cu3qpuj8x3o6a" path="res://scripts/level_gateway.gd" id="1_4o2r5"]
 [ext_resource type="Theme" uid="uid://bd7aux5njbyrm" path="res://shaders/default_theme.tres" id="2_2oa2i"]
 [ext_resource type="PackedScene" uid="uid://bwxyvk5rwc3nw" path="res://models/snow_man.glb" id="3_2oa2i"]
-[ext_resource type="FontFile" uid="uid://lx471a0ft0nr" path="res://shaders/Frozito-eZ99g.ttf" id="4_insyd"]
+[ext_resource type="FontFile" uid="uid://bi8a72onkgerc" path="res://shaders/Chicle-Regular.ttf" id="4_insyd"]
 
 [sub_resource type="Animation" id="Animation_4o2r5"]
 length = 0.001
@@ -190,7 +190,7 @@ shape = SubResource("CylinderShape3D_ercsu")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1092823270]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66612655, 3.504695, 0.96055603)
-light_color = Color(0.57, 0.678, 0.75, 1)
+light_color = Color(0.3269169, 0.37527898, 0.40416506, 1)
 light_energy = 5.0
 light_specular = 0.0
 

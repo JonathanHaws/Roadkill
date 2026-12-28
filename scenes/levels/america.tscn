@@ -10,10 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://bkmq4jq2r6c5j" path="res://scenes/cross_section/tunnel.tscn" id="6_c4x83"]
 [ext_resource type="PackedScene" uid="uid://ceyasjk6vdefu" path="res://scenes/cross_section/three_lane.tscn" id="7_eedac"]
 
-[sub_resource type="FogMaterial" id="FogMaterial_8uyvi"]
-density = 9.545
-albedo = Color(0.32172784, 0.32172796, 0.32172817, 1)
-
 [sub_resource type="Animation" id="Animation_yx1o2"]
 resource_name = "autoload"
 length = 80.0
@@ -55,12 +51,6 @@ _data = {
 script = ExtResource("1_f55yn")
 CAR_SPAWNERS = [NodePath("CarSpawner")]
 LEVEL_COMPLETE_KEY = "America"
-
-[node name="FogVolume" type="FogVolume" parent="." unique_id=1696790892]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.31533, 3.5648804, -1.0852051)
-visible = false
-size = Vector3(2, 9.129761, 12.397949)
-material = SubResource("FogMaterial_8uyvi")
 
 [node name="CarSpawner" type="Node3D" parent="." unique_id=209477901]
 transform = Transform3D(-0.9999999, 0, -4.371138e-08, 0, 1, 0, 4.371138e-08, 0, -0.9999999, -0.015618295, 0.11543685, -54.733353)

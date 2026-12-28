@@ -15,7 +15,6 @@ run/main_scene="uid://ca5651pikyv37"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/bg_color=Color(0.029506553, 0.029506562, 0.029506536, 1)
 boot_splash/show_image=false
-boot_splash/image="uid://bidl0lrclq46d"
 config/icon="uid://xmnykoqat5ie"
 config/windows_native_icon="res://textures/icon/icon.ico"
 
@@ -86,6 +85,7 @@ common/physics_interpolation=true
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
 environment/ssao/quality=4
 environment/ssao/half_size=false
 environment/ssao/adaptive_target=1.0

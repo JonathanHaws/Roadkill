@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://ca78io7ixncp5" path="res://scenes/levels/america.tscn" id="4_pyn53"]
 [ext_resource type="PackedScene" uid="uid://bv25p8fhihqwv" path="res://scenes/levels/japan.tscn" id="5_j3csf"]
 [ext_resource type="Script" uid="uid://1yh3cqw73njb" path="res://scripts/components/scene_spawner.gd" id="5_sek5r"]
-[ext_resource type="ArrayMesh" uid="uid://ca7ehlp7i702m" path="res://models/hats/america.tres" id="11_cf55d"]
+[ext_resource type="ArrayMesh" uid="uid://5j858wnmv3n3" path="res://models/hats/america.tres" id="11_cf55d"]
 [ext_resource type="ArrayMesh" uid="uid://bpa87k2l1o36d" path="res://models/hats/france.tres" id="12_di0nb"]
 [ext_resource type="PackedScene" uid="uid://berupidwk3wyv" path="res://scenes/gateway.tscn" id="13_dabdc"]
 [ext_resource type="PackedScene" uid="uid://48lwmavix4eo" path="res://scenes/fire.tscn" id="14_cf55d"]
@@ -17,20 +17,29 @@
 [ext_resource type="ArrayMesh" uid="uid://doujmohjmqu5x" path="res://models/hats/england.tres" id="14_uwbj1"]
 [ext_resource type="PackedScene" uid="uid://bddnxp14mkyeh" path="res://scenes/levels/england.tscn" id="17_uwbj1"]
 
+[sub_resource type="Curve" id="Curve_uwbj1"]
+_data = [Vector2(0, 0.052631617), 0.0, 0.0, 0, 0, Vector2(0.3861004, 0.2745098), 1.2582996, 1.2582996, 0, 0, Vector2(1, 1), 1.1789463, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_pyn53"]
+curve = SubResource("Curve_uwbj1")
+
 [sub_resource type="Environment" id="Environment_hmjiv"]
-ssao_enabled = true
 ssao_radius = 0.35
-ssao_intensity = 10.79
+ssao_intensity = 4.05
 ssao_power = 1.9118416
 ssao_sharpness = 1.0
 ssao_light_affect = 1.0
 ssao_ao_channel_affect = 1.0
 fog_enabled = true
 fog_mode = 1
+fog_light_color = Color(0.16379999, 0.19229, 0.21, 1)
 fog_density = 0.5
-fog_depth_curve = 0.7071067
+fog_depth_curve = 0.99999994
 volumetric_fog_density = 0.0
 volumetric_fog_emission_energy = 0.0
+adjustment_contrast = 0.925
+adjustment_color_correction = SubResource("CurveTexture_pyn53")
 
 [node name="Node3D" type="Node3D" unique_id=1117837356]
 

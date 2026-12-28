@@ -467,8 +467,15 @@ bus = &"SFX"
 
 [node name="deer" parent="Mesh" unique_id=452570159 instance=ExtResource("1_3vyb7")]
 
-[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=802400140]
+[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=998030882]
 autoplay = &"Idle"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Mesh" unique_id=1509854115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.058650494, 1.2573829, -1.1533203)
+light_color = Color(0.89, 0.69864994, 0.62299997, 1)
+light_energy = 1.5
+light_specular = 0.0
+omni_range = 5.647355
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=288886374]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3950815, 0)
@@ -487,13 +494,6 @@ SpringArm = NodePath("../SpringArm3D")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=400046278]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5111084, 0)
 shape = SubResource("CapsuleShape3D_hmjiv")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1509854115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5305209, 1.5461936, -0.6831665)
-light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
-light_energy = 4.0
-light_specular = 0.0
-omni_range = 2.4949107
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1295353403]
 

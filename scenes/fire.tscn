@@ -282,8 +282,9 @@ process_material = SubResource("ParticleProcessMaterial_vwot8")
 draw_pass_1 = SubResource("QuadMesh_hmjiv")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="FireParticles" unique_id=483285874]
-light_color = Color(0.9019608, 0.44705883, 0.2509804, 1)
-light_energy = 5.0
+light_color = Color(0.55862373, 0.2378678, 0.0891814, 1)
+light_energy = 26.715
 light_specular = 0.0
+omni_range = 9.27931
 
 [node name="fire" parent="." unique_id=1651379017 instance=ExtResource("7_10wrr")]
