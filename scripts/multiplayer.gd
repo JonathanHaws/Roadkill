@@ -31,6 +31,13 @@ func host_server() -> void:
 	online_ui.visible = true
 
 	multiplayer.peer_connected.connect(func(id): spawn_player(id))
+	multiplayer.peer_disconnected.connect(func(id):
+		var spawner = get_tree().get_first_node_in_group(player_spawner_group)
+		var player = spawner.get_node_or_null(str(id))
+		if player:
+			spawner.remove_child(player)
+			player.queue_free()
+	)
 
 func join_server() -> void:
 	var peer := ENetMultiplayerPeer.new()
@@ -46,9 +53,26 @@ func join_server() -> void:
 	multiplayer.server_disconnected.connect(leave_server)
 
 func leave_server() -> void:
+	var was_server = multiplayer.is_server()
+	multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
+	
+	var spawner = get_tree().get_first_node_in_group(player_spawner_group)
+	for player in spawner.get_children():
+		if was_server and player.name == "1": continue
+		spawner.remove_child(player)
+		player.queue_free()
+
+	if not was_server: 	spawn_player(1)
 	offline_ui.visible = true
 	online_ui.visible = false
+
+
+func _on_peer_disconnected(id: int) -> void:
+	var spawner = get_tree().get_first_node_in_group(player_spawner_group)
+	var player = spawner.get_node_or_null(str(id))
+	if player:
+		player.queue_free()
 
 func _ready() -> void:
 	spawn_player(multiplayer.get_unique_id())
