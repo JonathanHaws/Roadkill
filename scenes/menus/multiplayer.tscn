@@ -67,11 +67,16 @@ layout_mode = 2
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="Online/Slot" unique_id=37539769]
+[node name="Role" type="Label" parent="Online/Slot" unique_id=843941536]
+layout_mode = 2
+text = "Empty"
+
+[node name="Name" type="Label" parent="Online/Slot" unique_id=37539769]
 layout_mode = 2
 text = "Empty"
 
 [node name="Button" type="Button" parent="Online/Slot" unique_id=2103914135]
+visible = false
 layout_mode = 2
 text = "+"
 
@@ -79,11 +84,16 @@ text = "+"
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="Online/Slot2" unique_id=1857233987]
+[node name="Role" type="Label" parent="Online/Slot2" unique_id=588404187]
+layout_mode = 2
+text = "Empty"
+
+[node name="Name" type="Label" parent="Online/Slot2" unique_id=1857233987]
 layout_mode = 2
 text = "Empty"
 
 [node name="Button" type="Button" parent="Online/Slot2" unique_id=556417458]
+visible = false
 layout_mode = 2
 text = "+"
 
@@ -91,14 +101,20 @@ text = "+"
 layout_mode = 2
 alignment = 2
 
-[node name="Label" type="Label" parent="Online/Slot3" unique_id=804237805]
+[node name="Role" type="Label" parent="Online/Slot3" unique_id=168293014]
+layout_mode = 2
+text = "Empty"
+
+[node name="Name" type="Label" parent="Online/Slot3" unique_id=804237805]
 layout_mode = 2
 text = "Empty"
 
 [node name="Button" type="Button" parent="Online/Slot3" unique_id=1408858715]
+visible = false
 layout_mode = 2
 text = "+"
 
 [node name="Leave" type="Button" parent="Online" unique_id=1798594704]
 layout_mode = 2
+size_flags_horizontal = 8
 text = "Leave"

@@ -13,13 +13,11 @@ func teleport_players_to_hub() -> void:
 		player.teleport_player_to_spawn_group("hub")
 
 func _process(_delta: float) -> void:
+
 	# Spawn challenges
+	if not multiplayer.is_server(): return
 	spawn_timer += _delta
 	if spawn_timer >= SPAWN_INTERVAL:
 		spawn_timer = 0.0
 		if not CAR_SPAWNERS.is_empty():
 			CAR_SPAWNERS.pick_random().spawn()
-
-func clear_cars() -> void:
-	for car in get_tree().get_nodes_in_group("car"):
-		car.queue_free()

@@ -104,6 +104,24 @@ func _continue() -> void:
 	#print(game_file_name)
 
 func _ready() -> void:
-	#_continue()
+	_continue()
 	#print(game_file_name)
+	
+	# For testing
+	#Save.data.clear()
+	#Save.save_game()
+
+	Save.data["Sheisty"] = true
+	Save.data["Antartica"] = true
+	Save.data["Mexico"] = true
+
+	#Save.data["England"] = true
+	#Save.data["America"] = true
+	#Save.data["France"] = true
+	#Save.data["Russia"] = true
+	#Save.data["Japan"] = true
+
+	Save.save_game()
+	
+	
 	pass

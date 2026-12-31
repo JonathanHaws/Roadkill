@@ -60,20 +60,18 @@ func update_animation(input_vector: Vector3) -> void:
 
 func _on_area_entered(area: Area3D) -> void:
 	#print('test ', area.is_in_group("fatal"))
+	if not is_multiplayer_authority(): return
 	if area.is_in_group("fatal"):
 		$AnimationPlayer.play("death")
 		$AnimationPlayer.advance(0.0)
 
 func teleport_player_to_spawn_group(group: String = "hub") -> void:
 	#print(group)
-	
-	if group == "hub":
-		for node in get_tree().get_nodes_in_group("level"):
-			node.queue_free()
-	
+	if not is_multiplayer_authority(): return
 	
 	var spawn = get_tree().get_first_node_in_group(group)	
 	if spawn == null: return
+
 	set_player_transform(spawn.global_transform)
 	current_level = group
 	
@@ -92,22 +90,7 @@ func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 	mesh.global_rotation.y = lerp_angle(original_rotation.y, target_rotation, 10.0 * delta)
 	
 func _ready() -> void:
-	
-	#for testing
-	Save.data.clear()
-	Save.save_game()
-	
-	Save.data["Sheisty"] = true
-	Save.data["Antartica"] = true
-	Save.data["Mexico"] = true
-	
-	#Save.data["England"] = true
-	#Save.data["America"] = true
-	#Save.data["France"] = true
-	#Save.data["Russia"] = true
-	#Save.data["Japan"] = true
-	Save.save_game()
-	
+
 	teleport_player_to_spawn_group()
 	set_hat("none")
 	$Area3D.area_entered.connect(_on_area_entered)
@@ -123,12 +106,12 @@ func _physics_process(delta: float) -> void:
 	
 	if is_multiplayer_authority():
 		$Camera3D.make_current()
+		$FadeInUI.visible = true
 	else:
+		$FadeInUI.visible = false
 		$Camera3D.clear_current()
 		return
 
-		
-	
 	#print(current_level)
 	if $AnimationPlayer.current_animation in ["fire"]: return
 	

@@ -19,10 +19,12 @@ func _ready() -> void:
 	_on_save_data_updated()
 	
 func spawn_level() -> void:
-	
-	for level in get_tree().get_nodes_in_group(GROUP):	
-		if level.has_method("spawn"):
-			level.spawn()
+	if multiplayer.is_server(): 
+		for node in get_tree().get_nodes_in_group("level"):
+			node.queue_free()
+		
+		for level in get_tree().get_nodes_in_group(GROUP):	
+			if level.has_method("spawn"): level.spawn()
 	
 	for spawned_player: Node3D in get_tree().get_first_node_in_group(PLAYER_SPAWNER_GROUP).get_children():
 		if spawned_player.is_in_group("player_body"): spawned_player.teleport_player_to_spawn_group(GROUP)
@@ -55,11 +57,19 @@ func _on_body_entered(body: Node3D) -> void:
 func update_players_required_label() -> void:
 	var spawner: Node = get_tree().get_first_node_in_group(PLAYER_SPAWNER_GROUP)
 	if spawner == null: return
+
+	var locked: bool = not PREREQUISITE_KEY.is_empty() and not Save.data.has(PREREQUISITE_KEY)
+	if locked:
+		$PlayersRequiredLabel3D.visible = false
+		return
+
 	var max_players: int = 0
 	for spawned_player: Node3D in spawner.get_children():
 		if spawned_player.is_in_group("player_body"): max_players += 1
+
 	$PlayersRequiredLabel3D.visible = max_players > 1
 	if max_players <= 1: return
+
 	$PlayersRequiredLabel3D.text = "%d/%d" % [players_inside, max_players]
 
 func _process(_delta: float) -> void:

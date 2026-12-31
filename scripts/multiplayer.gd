@@ -75,14 +75,29 @@ func _on_peer_disconnected(id: int) -> void:
 
 func update_player_slots() -> void:
 	var spawner: Node = get_tree().get_first_node_in_group(player_spawner_group)
+	if spawner == null: return
+
 	for index: int in range(player_slots.size()):
 		var slot: HBoxContainer = player_slots[index]
-		var label: Label = slot.get_child(0)
+		var label: Label = slot.get_node("Name")
+		var role: Label = slot.get_node("Role")
+
 		label.text = "Empty"
 		slot.modulate.a = 0.5
-		if index < spawner.get_child_count():
-			label.text = str(spawner.get_child(index).name)
-			slot.modulate.a = 1.0
+		role.visible = false
+
+		if index >= spawner.get_child_count(): continue
+
+		var player: Node = spawner.get_child(index)
+		var authority: int = player.get_multiplayer_authority()
+		var is_local: bool = authority == multiplayer.get_unique_id()
+
+		label.text = str(player.name)
+		slot.modulate.a = 1.0
+
+		role.text = ("▶ " if is_local else "") + ("HOST " if authority == 1 else "CLIENT ")
+		role.visible = true
+		role.modulate.a = 0.5
 
 func _ready() -> void:
 	spawn_player(multiplayer.get_unique_id())

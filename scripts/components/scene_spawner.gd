@@ -2,9 +2,6 @@
 ## Use top level for scene transforms to avoid them following parents 
 extends Node
 
-#func _ready() -> void:
-	#print(get_parent().name, " -> ", get_class())
-
 @export var scenes: Array[PackedScene]
 @export var queue_free_on_spawn: Array[Node] = []
 @export var add_to_groups: Array[String] = []
@@ -31,6 +28,21 @@ func add_dynamic_group(group_name: String) -> void:
 @export var target: Node3D = null ## Specifies a target to orient towards with spawned scenes initial transform
 @export var projectile_speed: float = 10.0
 @export var projectile_gravity: float = 0.0	
+
+@export_subgroup("Multiplayer") 
+@export var MULTIPLAYER_ENABLED: bool = true
+var multiplayer_spawner: MultiplayerSpawner
+func setup_multiplayer_spawner() -> void:
+	if not MULTIPLAYER_ENABLED: return
+	multiplayer_spawner = MultiplayerSpawner.new()
+	multiplayer_spawner.name = "MultiplayerSpawner"
+	multiplayer_spawner.spawn_path = ".."
+	add_child(multiplayer_spawner)
+	for scene in scenes:
+		if scene:
+			multiplayer_spawner.add_spawnable_scene(scene.resource_path)
+
+
 func get_orientation_towards_position_3d(target_position: Vector3, position: Vector3) -> Basis:
 	var to_target = target_position - position
 	var distance = to_target.length()
@@ -161,12 +173,12 @@ func spawn(scene_variant: Variant = -1) -> Node:
 	for group in add_to_groups: scene.add_to_group(group)
 	
 	if add_to_global_root:
-		get_tree().root.add_child(scene)
+		get_tree().root.add_child(scene, true)
 	elif add_to_scene_root:
 		var root = get_tree().get_current_scene()
-		if root: root.add_child(scene)	
+		if root: root.add_child(scene, true)
 	else:
-		add_child(scene)	
+		add_child(scene, true)	
 	
 	if scene is Node3D: scene.global_transform = self.global_transform
 	
@@ -182,3 +194,6 @@ func spawn(scene_variant: Variant = -1) -> Node:
 		#scene.material_override = scene.material_override.duplicate()
 		
 	return scene
+
+func _enter_tree() -> void:
+	setup_multiplayer_spawner()

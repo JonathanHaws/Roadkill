@@ -54,6 +54,9 @@ properties/11/replication_mode = 2
 properties/12/path = NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Sheisty:visible")
 properties/12/spawn = true
 properties/12/replication_mode = 2
+properties/13/path = NodePath(".:current_level")
+properties/13/spawn = true
+properties/13/replication_mode = 2
 
 [sub_resource type="Animation" id="Animation_3v2ag"]
 length = 0.001
@@ -92,7 +95,7 @@ tracks/1/keys = {
 tracks/2/type = "method"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("ColorRect/AnimationPlayer")
+tracks/2/path = NodePath("FadeInUI/ColorRect/AnimationPlayer")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -545,9 +548,20 @@ shape = SubResource("CapsuleShape3D_hmjiv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7194824, 0)
 shape = SubResource("CapsuleShape3D_qhqgy")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2142168975]
+[node name="FadeInUI" type="Control" parent="." unique_id=1781715526]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="FadeInUI" unique_id=2142168975]
 visible = false
 modulate = Color(1, 1, 1, 0)
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -556,7 +570,8 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=658073533]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeInUI/ColorRect" unique_id=658073533]
 libraries/ = SubResource("AnimationLibrary_oprun")
+autoplay = &"game_fade_in"
 
 [editable path="Mesh/deer"]

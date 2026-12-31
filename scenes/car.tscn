@@ -7,6 +7,11 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_hmjiv"]
 size = Vector3(3.7439013, 1.5519562, 5.792385)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_50v30"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
 [node name="Car" type="Node3D" unique_id=1397095351 node_paths=PackedStringArray("body_mesh") groups=["car"]]
 script = ExtResource("1_qt2eu")
 body_mesh = NodePath("car/Cube")
@@ -30,5 +35,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9597666, -5.009984)
 light_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
 light_specular = 0.0
 omni_range = 3.327807
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1321801221]
+replication_config = SubResource("SceneReplicationConfig_50v30")
 
 [editable path="car"]
