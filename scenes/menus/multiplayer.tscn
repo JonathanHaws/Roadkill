@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://ogqpbx5bc3ft"]
 
 [ext_resource type="Script" uid="uid://i5aqayighxtr" path="res://scripts/multiplayer.gd" id="1_rtqs1"]
+[ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_kvkvu"]
 
-[node name="Multiplayer" type="VBoxContainer" unique_id=469462268 node_paths=PackedStringArray("offline_ui", "online_ui", "host_button", "join_button", "leave_button", "ip_input")]
-visible = false
+[node name="Multiplayer" type="VBoxContainer" unique_id=469462268 node_paths=PackedStringArray("offline_ui", "online_ui", "host_button", "join_button", "leave_button", "ip_input", "player_slots")]
 custom_minimum_size = Vector2(4.41, 0)
 anchors_preset = 1
 anchor_left = 1.0
@@ -22,6 +22,8 @@ host_button = NodePath("Offline/Host/Button")
 join_button = NodePath("Offline/Join/Button")
 leave_button = NodePath("Online/Leave")
 ip_input = NodePath("Offline/Join/LineEdit")
+player_slots = [NodePath("Online/Slot"), NodePath("Online/Slot2"), NodePath("Online/Slot3")]
+player_scene = ExtResource("2_kvkvu")
 
 [node name="Offline" type="VBoxContainer" parent="." unique_id=1381067813]
 custom_minimum_size = Vector2(500, 0)
@@ -71,6 +73,30 @@ layout_mode = 2
 text = "Empty"
 
 [node name="Button" type="Button" parent="Online/Slot" unique_id=2103914135]
+layout_mode = 2
+text = "+"
+
+[node name="Slot2" type="HBoxContainer" parent="Online" unique_id=1114071666]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Online/Slot2" unique_id=1857233987]
+layout_mode = 2
+text = "Empty"
+
+[node name="Button" type="Button" parent="Online/Slot2" unique_id=556417458]
+layout_mode = 2
+text = "+"
+
+[node name="Slot3" type="HBoxContainer" parent="Online" unique_id=354837805]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Online/Slot3" unique_id=804237805]
+layout_mode = 2
+text = "Empty"
+
+[node name="Button" type="Button" parent="Online/Slot3" unique_id=1408858715]
 layout_mode = 2
 text = "+"
 

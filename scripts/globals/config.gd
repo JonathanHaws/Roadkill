@@ -648,7 +648,7 @@ func _ready() -> void:
 	
 	get_window().size_changed.connect(_on_window_size_changed)
 	load_audio_settings()
-	load_graphics_settings()
+	#load_graphics_settings()
 	load_controls_settings()
 	load_ui_settings()
 	load_fps_limit()

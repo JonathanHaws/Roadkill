@@ -29,8 +29,8 @@ Save="*uid://bvuva6tqcqm80"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_width=800
+window/size/viewport_height=600
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 

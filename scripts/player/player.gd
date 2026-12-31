@@ -30,33 +30,11 @@ func set_hat(hat_name: String) -> void:
 		if hat.name == hat_name and Save.data.has(hat.name):
 			hat.visible = true
 
-
 func set_player_transform(new_transform: Transform3D) -> void:
 	global_transform = new_transform
 	mesh.rotation = Vector3.ZERO
 	velocity = Vector3.ZERO
 	$Camera3D.restore_initial_transform()
-
-func _ready() -> void:
-	
-	#for testing
-	Save.data.clear()
-	Save.save_game()
-	
-	Save.data["Sheisty"] = true
-	Save.data["Antartica"] = true
-	Save.data["Mexico"] = true
-	
-	#Save.data["England"] = true
-	#Save.data["America"] = true
-	#Save.data["France"] = true
-	#Save.data["Russia"] = true
-	#Save.data["Japan"] = true
-	Save.save_game()
-	
-	teleport_player_to_spawn_group()
-	set_hat("none")
-	$Area3D.area_entered.connect(_on_area_entered)
 
 func is_in_uninterruptible_animation() -> bool:
 	return $AnimationPlayer.current_animation in [
@@ -112,11 +90,44 @@ func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 	var target_rotation: float = mesh.global_rotation.y
 	mesh.global_rotation = original_rotation
 	mesh.global_rotation.y = lerp_angle(original_rotation.y, target_rotation, 10.0 * delta)
+	
+func _ready() -> void:
+	
+	#for testing
+	Save.data.clear()
+	Save.save_game()
+	
+	Save.data["Sheisty"] = true
+	Save.data["Antartica"] = true
+	Save.data["Mexico"] = true
+	
+	#Save.data["England"] = true
+	#Save.data["America"] = true
+	#Save.data["France"] = true
+	#Save.data["Russia"] = true
+	#Save.data["Japan"] = true
+	Save.save_game()
+	
+	teleport_player_to_spawn_group()
+	set_hat("none")
+	$Area3D.area_entered.connect(_on_area_entered)
+
+func activate_camera() -> void:
+	if is_multiplayer_authority():
+		$Camera3D.make_current()
+
+func _enter_tree():
+	set_multiplayer_authority(int(str(name)))
+	activate_camera()
 
 func _physics_process(delta: float) -> void:
 	
-	if get_multiplayer_authority() != multiplayer.get_unique_id():
+	if is_multiplayer_authority():
+		$Camera3D.make_current()
+	else:
+		$Camera3D.clear_current()
 		return
+
 		
 	
 	#print(current_level)

@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://ba5ny306y4gbj" path="res://models/forest.glb" id="1_xijx7"]
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
-[ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_yj5dr"]
 [ext_resource type="PackedScene" uid="uid://c1q0rg588nhe" path="res://scenes/levels/france.tscn" id="4_di0nb"]
 [ext_resource type="PackedScene" uid="uid://321rquhnblv3" path="res://scenes/levels/russia.tscn" id="4_ercsu"]
 [ext_resource type="PackedScene" uid="uid://ca78io7ixncp5" path="res://scenes/levels/america.tscn" id="4_pyn53"]
@@ -11,10 +10,10 @@
 [ext_resource type="ArrayMesh" uid="uid://5j858wnmv3n3" path="res://models/hats/america.tres" id="11_cf55d"]
 [ext_resource type="ArrayMesh" uid="uid://bpa87k2l1o36d" path="res://models/hats/france.tres" id="12_di0nb"]
 [ext_resource type="PackedScene" uid="uid://berupidwk3wyv" path="res://scenes/gateway.tscn" id="13_dabdc"]
-[ext_resource type="PackedScene" uid="uid://48lwmavix4eo" path="res://scenes/fire.tscn" id="14_cf55d"]
 [ext_resource type="ArrayMesh" uid="uid://bsllqen1akohv" path="res://models/hats/japan.tres" id="14_di0nb"]
 [ext_resource type="ArrayMesh" uid="uid://412xrkcq15s5" path="res://models/hats/russia.tres" id="14_pyn53"]
 [ext_resource type="ArrayMesh" uid="uid://doujmohjmqu5x" path="res://models/hats/england.tres" id="14_uwbj1"]
+[ext_resource type="PackedScene" uid="uid://48lwmavix4eo" path="res://scenes/fire.tscn" id="16_pyn53"]
 [ext_resource type="PackedScene" uid="uid://bddnxp14mkyeh" path="res://scenes/levels/england.tscn" id="17_uwbj1"]
 
 [sub_resource type="Curve" id="Curve_pyn53"]
@@ -72,9 +71,6 @@ environment = SubResource("Environment_i1j6r")
 
 [node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0077224, 0, 140.31793)
-
-[node name="Fire" parent="forest" unique_id=584927212 instance=ExtResource("14_cf55d")]
-transform = Transform3D(-0.13928345, 0, -0.99025255, 0, 1, 0, 0.99025255, 0, -0.13928345, -11.32662, -0.025087178, -3.141327)
 
 [node name="HubSpawn" type="Node3D" parent="forest" unique_id=156823213 groups=["hub"]]
 transform = Transform3D(0.83714044, 0, 0.546988, 0, 1, 0, -0.546988, 0, 0.83714044, 4.6066136, 5.364418e-07, 6.8907824)
@@ -173,14 +169,12 @@ Japan"
 transform = Transform3D(0.1746732, 0, 4.496609, 0, 4.5, 0, -4.496609, 0, 0.1746732, -0.053429604, 2.3676453, -0.044281006)
 mesh = ExtResource("14_di0nb")
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=87040803]
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=87040803]
 _spawnable_scenes = PackedStringArray("uid://yqe8ex01l3at")
-spawn_path = NodePath("../Players")
+spawn_path = NodePath("Players")
 
-[node name="Players" type="Node3D" parent="." unique_id=1556851504 groups=["player_spawner"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 142.69684)
-script = ExtResource("5_sek5r")
-scenes = Array[PackedScene]([ExtResource("2_yj5dr")])
+[node name="Players" type="Node3D" parent="PlayerSpawner" unique_id=1556851504 groups=["player_spawner"]]
+transform = Transform3D(0.98771995, 0, -0.1562349, 0, 1, 0, 0.1562349, 0, 0.98771995, -3.7124271, 0, 153.03159)
 
-[node name="1" parent="Players" unique_id=1290255182 instance=ExtResource("2_yj5dr")]
-transform = Transform3D(0.9451609, 0, 0.3266049, 0, 1, 0, -0.3266049, 0, 0.9451609, 0, 0, 0)
+[node name="Fire" parent="." unique_id=584927212 instance=ExtResource("16_pyn53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.034944, -0.0143013, 135.23894)

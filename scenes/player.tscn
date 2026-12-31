@@ -14,6 +14,23 @@
 [ext_resource type="AudioStream" uid="uid://746vmy47vprn" path="res://audio/sfx/car/crashes/crash_2.ogg" id="6_ur7pv"]
 [ext_resource type="AudioStream" uid="uid://b8eel7ne0scot" path="res://audio/sfx/car/crashes/crash_3.ogg" id="7_y4r1p"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_jej6c"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("Mesh:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Mesh:position")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("AnimationPlayer:current_animation")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
 [sub_resource type="Animation" id="Animation_3v2ag"]
 length = 0.001
 
@@ -361,10 +378,13 @@ _data = {
 &"game_fade_in": SubResource("Animation_f1ej7")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh", "hats") groups=["player_body"]]
+[node name="Deer" type="CharacterBody3D" unique_id=1290255182 node_paths=PackedStringArray("mesh", "hats") groups=["player_body"]]
 script = ExtResource("1_qhqgy")
 mesh = NodePath("Mesh")
 hats = [NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/America"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Antartica"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/England"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/France"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Japan"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Mexico"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Russia"), NodePath("Mesh/deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty/Sheisty")]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=602973071]
+replication_config = SubResource("SceneReplicationConfig_jej6c")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1711027911 groups=["player_anim_player"]]
 libraries/ = SubResource("AnimationLibrary_tuyoq")
@@ -514,6 +534,5 @@ color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=658073533]
 libraries/ = SubResource("AnimationLibrary_oprun")
-autoplay = &"game_fade_in"
 
 [editable path="Mesh/deer"]
