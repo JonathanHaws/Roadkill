@@ -1,0 +1,148 @@
+[gd_scene format=3 uid="uid://dtlweo51m44dp"]
+
+[ext_resource type="PackedScene" uid="uid://fkkdnxpopdpp" path="res://models/car.glb" id="5_7115g"]
+[ext_resource type="PackedScene" uid="uid://bcyngdrqignib" path="res://models/deer.glb" id="5_koekj"]
+[ext_resource type="PackedScene" uid="uid://bkmq4jq2r6c5j" path="res://scenes/cross_section/tunnel.tscn" id="6_wu1oq"]
+[ext_resource type="PackedScene" uid="uid://ceyasjk6vdefu" path="res://scenes/cross_section/three_lane.tscn" id="7_k43ob"]
+
+[sub_resource type="Curve" id="Curve_uyl1e"]
+_data = [Vector2(0, 0.052631617), 0.0, 0.0, 0, 0, Vector2(0.3861004, 0.2745098), 1.2582996, 1.2582996, 0, 0, Vector2(1, 1), 1.1789463, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_7115g"]
+curve = SubResource("Curve_uyl1e")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_2tiqh"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.297, 0.38625, 0.45, 1)
+sky_curve = 0.054903273
+
+[sub_resource type="Sky" id="Sky_txnxq"]
+sky_material = SubResource("ProceduralSkyMaterial_2tiqh")
+
+[sub_resource type="Environment" id="Environment_koekj"]
+background_mode = 2
+sky = SubResource("Sky_txnxq")
+ambient_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 1.98
+ssao_enabled = true
+ssao_radius = 0.45
+ssao_intensity = 0.06
+ssao_power = 244.71431
+ssao_sharpness = 1.0
+ssao_light_affect = 1.0
+ssao_ao_channel_affect = 1.0
+glow_enabled = true
+glow_intensity = 0.92
+glow_strength = 0.75
+glow_bloom = 0.89
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.16379999, 0.19229, 0.21, 1)
+fog_density = 1.0
+fog_sky_affect = 0.015
+fog_depth_curve = 0.3922952
+fog_depth_begin = 12.0
+volumetric_fog_density = 0.0
+volumetric_fog_emission_energy = 0.0
+adjustment_enabled = true
+adjustment_contrast = 0.75
+adjustment_color_correction = SubResource("CurveTexture_7115g")
+
+[node name="Test" type="Node3D" unique_id=459832697 groups=["level"]]
+
+[node name="Gridmaps" type="Node3D" parent="." unique_id=304362547]
+
+[node name="Tunnel" parent="Gridmaps" unique_id=414483167 instance=ExtResource("6_wu1oq")]
+
+[node name="Tunnel2" parent="Gridmaps" unique_id=1385010910 instance=ExtResource("6_wu1oq")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.196293e-06, 0, -48)
+
+[node name="ThreeLane2" parent="Gridmaps" unique_id=1716036540 instance=ExtResource("7_k43ob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+
+[node name="ThreeLane" parent="Gridmaps" unique_id=1985147040 instance=ExtResource("7_k43ob")]
+
+[node name="ThreeLane3" parent="Gridmaps" unique_id=1892432267 instance=ExtResource("7_k43ob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32)
+
+[node name="car" parent="." unique_id=1142879828 instance=ExtResource("5_7115g")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1695137, 0.21875148, -27.984148)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1371583334]
+transform = Transform3D(0.96592534, -0.007904088, -0.25870016, 0, 0.9995336, -0.030538835, 0.2588209, 0.029498234, 0.96547484, -1.5175214, 0.7787677, -1.1866417)
+fov = 30.4
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=627357328]
+transform = Transform3D(0.9046843, 0.0018509626, 0.4260784, -0.3644408, -0.51471823, 0.7760464, 0.22074679, -0.8573574, -0.46498296, -3.204416, 5.3190794, -28.002426)
+light_color = Color(0.8871689, 0.4930802, 0.42046893, 1)
+light_energy = 10.0
+light_specular = 0.0
+omni_range = 23.116405
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=763571211]
+environment = SubResource("Environment_koekj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1839325238]
+transform = Transform3D(0.7878896, 0.27379882, 0.55160147, -0.3644408, -0.51471823, 0.7760464, 0.49639994, -0.81246495, -0.30575764, 2.0077248, 27.996964, -97.252686)
+light_color = Color(0.5934, 0.65941, 0.69, 1)
+shadow_enabled = true
+
+[node name="deer" parent="." unique_id=1999117441 instance=ExtResource("5_koekj")]
+transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 0.951, 0.005, -5.618)
+
+[node name="America" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="0" unique_id=209848492]
+visible = false
+
+[node name="Antartica" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="1" unique_id=898084074]
+visible = false
+
+[node name="England" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="3" unique_id=1473814514]
+visible = false
+
+[node name="France" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="4" unique_id=1110666829]
+visible = false
+
+[node name="Japan" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="5" unique_id=1922028939]
+visible = false
+
+[node name="Mexico" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="6" unique_id=2062038502]
+visible = false
+
+[node name="Russia" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="7" unique_id=638451449]
+visible = false
+
+[node name="Sheisty" parent="deer/rig/Skeleton3D/ORG-face/HeadBoneSocketEmpty" parent_id_path=PackedInt32Array(1999117441, 533138168) index="8" unique_id=1965728883]
+visible = false
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=137969081]
+transform = Transform3D(0.90468436, 0.0018509655, 0.4260784, -0.36444083, -0.5147183, 0.7760464, 0.22074679, -0.8573574, -0.464983, 1.634, 2.454, -6.646)
+light_color = Color(0.40448454, 0.5017122, 0.4938202, 1)
+light_energy = 30.0
+light_specular = 0.0
+omni_range = 2.5043337
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1066013141]
+transform = Transform3D(0.999519, 0.030998047, -0.0010423269, 0.03087613, -0.9976464, -0.0612242, -0.0029377043, 0.06116256, -0.9981235, 0.86448216, 0.2005415, -24.354532)
+light_energy = 5.0
+spot_range = 29.109983
+spot_angle = 13.647603
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="." unique_id=571924322]
+transform = Transform3D(0.999519, 0.030998047, -0.0010423269, 0.03087613, -0.9976464, -0.0612242, -0.0029377043, 0.06116256, -0.9981235, -0.9192517, 0.14544019, -24.349289)
+light_energy = 10.0
+spot_range = 29.109983
+spot_angle = 13.647603
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=1176242475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7044388, 0.9003742, -24.77055)
+light_energy = 0.375
+omni_range = 0.403
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="." unique_id=1247398028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8783165, 0.9003742, -24.77055)
+light_energy = 0.31
+omni_range = 0.403
+
+[editable path="deer"]

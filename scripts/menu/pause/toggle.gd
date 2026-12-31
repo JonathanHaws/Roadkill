@@ -6,8 +6,8 @@ extends Node
 
 func toggle(paused: bool) -> void:
 	self.visible = paused
-	Engine.time_scale = 0 if paused else 1
-	if Config: Config.paused = paused
+	#Engine.time_scale = 0 if paused else 1
+	#if Config: Config.paused = paused
 	
 	if paused: # Already visible no need to change (More seamless)
 		if Input.get_mouse_mode() != Input.MOUSE_MODE_VISIBLE: 

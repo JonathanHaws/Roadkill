@@ -5,10 +5,10 @@
 [ext_resource type="PackedScene" uid="uid://egotfpr3iwm" path="res://scenes/menus/main.tscn" id="2_ino5w"]
 [ext_resource type="Script" uid="uid://k4quutohcsc" path="res://scripts/components/audio_spawner.gd" id="3_b5jck"]
 [ext_resource type="AudioStream" uid="uid://b5i2sb2btnhd2" path="res://audio/sfx/menu.ogg" id="4_vibko"]
+[ext_resource type="PackedScene" uid="uid://ogqpbx5bc3ft" path="res://scenes/menus/multiplayer.tscn" id="6_vibko"]
 
 [node name="Pause" type="ColorRect" unique_id=1963634754]
 process_mode = 3
-visible = false
 z_index = 168
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,3 +40,10 @@ offset_bottom = 71.0
 
 [node name="Main" parent="Control" unique_id=437949584 instance=ExtResource("2_ino5w")]
 layout_mode = 0
+
+[node name="Multiplayer" parent="." unique_id=469462268 instance=ExtResource("6_vibko")]
+layout_mode = 1
+offset_left = -518.0
+offset_top = 20.0
+offset_right = -18.0
+offset_bottom = 138.0

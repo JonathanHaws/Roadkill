@@ -5,4 +5,3 @@
 [resource]
 default_font = ExtResource("1_8s6hv")
 default_font_size = 40
-Button/constants/h_separation = 0

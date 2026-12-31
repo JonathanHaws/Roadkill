@@ -17,50 +17,78 @@
 [ext_resource type="ArrayMesh" uid="uid://doujmohjmqu5x" path="res://models/hats/england.tres" id="14_uwbj1"]
 [ext_resource type="PackedScene" uid="uid://bddnxp14mkyeh" path="res://scenes/levels/england.tscn" id="17_uwbj1"]
 
-[sub_resource type="Curve" id="Curve_uwbj1"]
+[sub_resource type="Curve" id="Curve_pyn53"]
 _data = [Vector2(0, 0.052631617), 0.0, 0.0, 0, 0, Vector2(0.3861004, 0.2745098), 1.2582996, 1.2582996, 0, 0, Vector2(1, 1), 1.1789463, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_pyn53"]
-curve = SubResource("Curve_uwbj1")
+[sub_resource type="CurveTexture" id="CurveTexture_7115g"]
+curve = SubResource("Curve_pyn53")
 
-[sub_resource type="Environment" id="Environment_hmjiv"]
-ssao_radius = 0.35
-ssao_intensity = 4.05
-ssao_power = 1.9118416
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwbj1"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0.297, 0.38625, 0.45, 1)
+sky_curve = 0.054903273
+ground_bottom_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_txnxq"]
+sky_material = SubResource("ProceduralSkyMaterial_uwbj1")
+
+[sub_resource type="Environment" id="Environment_i1j6r"]
+background_mode = 2
+sky = SubResource("Sky_txnxq")
+ambient_light_source = 1
+tonemap_mode = 3
+tonemap_exposure = 1.2
+ssao_enabled = true
+ssao_radius = 0.45
+ssao_intensity = 0.06
+ssao_power = 244.71431
 ssao_sharpness = 1.0
 ssao_light_affect = 1.0
 ssao_ao_channel_affect = 1.0
+glow_enabled = true
+glow_intensity = 0.92
+glow_strength = 0.75
+glow_bloom = 0.54
 fog_enabled = true
 fog_mode = 1
 fog_light_color = Color(0.16379999, 0.19229, 0.21, 1)
-fog_density = 0.5
-fog_depth_curve = 0.99999994
+fog_density = 1.0
+fog_sky_affect = 0.175
+fog_depth_begin = 12.0
 volumetric_fog_density = 0.0
 volumetric_fog_emission_energy = 0.0
-adjustment_contrast = 0.925
-adjustment_color_correction = SubResource("CurveTexture_pyn53")
+adjustment_enabled = true
+adjustment_contrast = 0.75
+adjustment_color_correction = SubResource("CurveTexture_7115g")
 
 [node name="Node3D" type="Node3D" unique_id=1117837356]
 
 [node name="Pause" parent="." unique_id=1963634754 instance=ExtResource("2_bgcxa")]
+visible = false
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1155551030]
-environment = SubResource("Environment_hmjiv")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1704035110]
+environment = SubResource("Environment_i1j6r")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1723685792]
-transform = Transform3D(0.9026462, -4.571362e-08, 0.43038353, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.469449, 0, 1.7740815, -1.4210855e-14)
-light_color = Color(0.5934, 0.65941, 0.69, 1)
-shadow_enabled = true
+[node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0077224, 0, 140.31793)
 
-[node name="Trees" type="Node3D" parent="." unique_id=363479720]
-transform = Transform3D(0, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, 0, 45.3667, 0.11543685, 3.293133)
+[node name="Fire" parent="forest" unique_id=584927212 instance=ExtResource("14_cf55d")]
+transform = Transform3D(-0.13928345, 0, -0.99025255, 0, 1, 0, 0.99025255, 0, -0.13928345, -11.32662, -0.025087178, -3.141327)
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1629680330]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.79602385, 5.0200095, 0)
+[node name="HubSpawn" type="Node3D" parent="forest" unique_id=156823213 groups=["hub"]]
+transform = Transform3D(0.83714044, 0, 0.546988, 0, 1, 0, -0.546988, 0, 0.83714044, 4.6066136, 5.364418e-07, 6.8907824)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="forest" unique_id=1629680330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8037462, 5.0200095, -140.31793)
 light_color = Color(0.8859546, 0.5939397, 0.4753546, 1)
 light_energy = 6.18
 omni_range = 11.215125
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="forest" unique_id=1723685792]
+transform = Transform3D(0.9026462, -4.571362e-08, 0.43038353, -0.36759794, -0.52008086, 0.7709655, 0.22383419, -0.8541171, -0.469449, 2.0077224, 1.7740815, -140.31793)
+light_color = Color(0.5934, 0.65941, 0.69, 1)
+shadow_enabled = true
 
 [node name="ActiveLevels" type="Node3D" parent="." unique_id=1916146683]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -128)
@@ -89,18 +117,6 @@ scenes = Array[PackedScene]([ExtResource("4_ercsu")])
 transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -8.742277e-08, 0, 0, 0)
 script = ExtResource("5_sek5r")
 scenes = Array[PackedScene]([ExtResource("5_j3csf")])
-
-[node name="forest" parent="." unique_id=1554126994 instance=ExtResource("1_xijx7")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0077224, 0, 140.31793)
-
-[node name="Player" parent="forest" unique_id=1290255182 instance=ExtResource("2_yj5dr")]
-transform = Transform3D(0.9451609, 0, 0.3266049, 0, 1, 0, -0.3266049, 0, 0.9451609, 3.637643, 4.7683716e-07, 7.5935564)
-
-[node name="Fire" parent="forest" unique_id=584927212 instance=ExtResource("14_cf55d")]
-transform = Transform3D(-0.13928345, 0, -0.99025255, 0, 1, 0, 0.99025255, 0, -0.13928345, -11.32662, -0.025087178, -3.141327)
-
-[node name="HubSpawn" type="Node3D" parent="forest" unique_id=156823213 groups=["hub"]]
-transform = Transform3D(0.83714044, 0, 0.546988, 0, 1, 0, -0.546988, 0, 0.83714044, 4.6066136, 5.364418e-07, 6.8907824)
 
 [node name="Gateways" type="Node3D" parent="." unique_id=824127061]
 transform = Transform3D(0.3312959, 0, 0.9435269, 0, 1, 0, -0.9435269, 0, 0.3312959, -7.0294333, 0, 139.14713)
@@ -156,3 +172,15 @@ Japan"
 [node name="Japan" type="MeshInstance3D" parent="Gateways/JapanGateway" unique_id=474442333]
 transform = Transform3D(0.1746732, 0, 4.496609, 0, 4.5, 0, -4.496609, 0, 0.1746732, -0.053429604, 2.3676453, -0.044281006)
 mesh = ExtResource("14_di0nb")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=87040803]
+_spawnable_scenes = PackedStringArray("uid://yqe8ex01l3at")
+spawn_path = NodePath("../Players")
+
+[node name="Players" type="Node3D" parent="." unique_id=1556851504 groups=["player_spawner"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 142.69684)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("2_yj5dr")])
+
+[node name="1" parent="Players" unique_id=1290255182 instance=ExtResource("2_yj5dr")]
+transform = Transform3D(0.9451609, 0, 0.3266049, 0, 1, 0, -0.3266049, 0, 0.9451609, 0, 0, 0)

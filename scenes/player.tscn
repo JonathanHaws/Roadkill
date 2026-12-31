@@ -467,7 +467,7 @@ bus = &"SFX"
 
 [node name="deer" parent="Mesh" unique_id=452570159 instance=ExtResource("1_3vyb7")]
 
-[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=998030882]
+[node name="AnimationPlayer" parent="Mesh/deer" index="2" unique_id=242248910]
 autoplay = &"Idle"
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Mesh" unique_id=1509854115]

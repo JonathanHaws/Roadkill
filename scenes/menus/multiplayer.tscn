@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://ogqpbx5bc3ft"]
+
+[ext_resource type="Script" uid="uid://i5aqayighxtr" path="res://scripts/multiplayer.gd" id="1_rtqs1"]
+
+[node name="Multiplayer" type="VBoxContainer" unique_id=469462268 node_paths=PackedStringArray("offline_ui", "online_ui", "host_button", "join_button", "leave_button", "ip_input")]
+visible = false
+custom_minimum_size = Vector2(4.41, 0)
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 126.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+alignment = 2
+script = ExtResource("1_rtqs1")
+offline_ui = NodePath("Offline")
+online_ui = NodePath("Online")
+host_button = NodePath("Offline/Host/Button")
+join_button = NodePath("Offline/Join/Button")
+leave_button = NodePath("Online/Leave")
+ip_input = NodePath("Offline/Join/LineEdit")
+
+[node name="Offline" type="VBoxContainer" parent="." unique_id=1381067813]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Host" type="HBoxContainer" parent="Offline" unique_id=224732680]
+layout_mode = 2
+alignment = 2
+
+[node name="OptionButton" type="OptionButton" parent="Offline/Host" unique_id=980157929]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "LAN"
+popup/item_0/id = 1
+popup/item_1/text = "Steam"
+popup/item_1/id = 0
+
+[node name="Button" type="Button" parent="Offline/Host" unique_id=1764129720]
+layout_mode = 2
+text = "Host"
+
+[node name="Join" type="HBoxContainer" parent="Offline" unique_id=729564759]
+layout_mode = 2
+alignment = 2
+
+[node name="LineEdit" type="LineEdit" parent="Offline/Join" unique_id=1940497772]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "127.0.0.1"
+placeholder_text = "127.0.0.1"
+
+[node name="Button" type="Button" parent="Offline/Join" unique_id=1853155943]
+layout_mode = 2
+text = "Join"
+
+[node name="Online" type="VBoxContainer" parent="." unique_id=1022448848]
+visible = false
+layout_mode = 2
+
+[node name="Slot" type="HBoxContainer" parent="Online" unique_id=289562661]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="Online/Slot" unique_id=37539769]
+layout_mode = 2
+text = "Empty"
+
+[node name="Button" type="Button" parent="Online/Slot" unique_id=2103914135]
+layout_mode = 2
+text = "+"
+
+[node name="Leave" type="Button" parent="Online" unique_id=1798594704]
+layout_mode = 2
+text = "Leave"

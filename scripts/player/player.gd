@@ -114,6 +114,11 @@ func rotate_mesh_towards_direction(direction: Vector3, delta: float) -> void:
 	mesh.global_rotation.y = lerp_angle(original_rotation.y, target_rotation, 10.0 * delta)
 
 func _physics_process(delta: float) -> void:
+	
+	if get_multiplayer_authority() != multiplayer.get_unique_id():
+		return
+		
+	
 	#print(current_level)
 	if $AnimationPlayer.current_animation in ["fire"]: return
 	
