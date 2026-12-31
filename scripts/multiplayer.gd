@@ -13,7 +13,7 @@ extends VBoxContainer
 @export var player_scene: PackedScene
 @export var player_spawner_group: String = "player_spawner"
 
-const MAX_CLIENTS: int = 4
+const MAX_CLIENTS: int = 3
 const PORT: int = 7777
 
 func spawn_player(id: int) -> void:
@@ -67,12 +67,22 @@ func leave_server() -> void:
 	offline_ui.visible = true
 	online_ui.visible = false
 
-
 func _on_peer_disconnected(id: int) -> void:
 	var spawner = get_tree().get_first_node_in_group(player_spawner_group)
 	var player = spawner.get_node_or_null(str(id))
 	if player:
 		player.queue_free()
+
+func update_player_slots() -> void:
+	var spawner: Node = get_tree().get_first_node_in_group(player_spawner_group)
+	for index: int in range(player_slots.size()):
+		var slot: HBoxContainer = player_slots[index]
+		var label: Label = slot.get_child(0)
+		label.text = "Empty"
+		slot.modulate.a = 0.5
+		if index < spawner.get_child_count():
+			label.text = str(spawner.get_child(index).name)
+			slot.modulate.a = 1.0
 
 func _ready() -> void:
 	spawn_player(multiplayer.get_unique_id())
@@ -83,7 +93,4 @@ func _ready() -> void:
 	online_ui.visible = false
 
 func _process(_delta: float) -> void:
-	var spawner = get_tree().get_first_node_in_group(player_spawner_group)
-	var output = "Players: "
-	for player in spawner.get_children():
-		output += player.name + " "
+	update_player_slots()

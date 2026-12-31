@@ -118,7 +118,6 @@ func activate_camera() -> void:
 
 func _enter_tree():
 	set_multiplayer_authority(int(str(name)))
-	activate_camera()
 
 func _physics_process(delta: float) -> void:
 	

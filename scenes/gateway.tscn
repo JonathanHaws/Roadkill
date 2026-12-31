@@ -144,6 +144,11 @@ _data = {
 height = 4.496338
 radius = 1.5766602
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_insyd"]
+properties/0/path = NodePath("Label3D:visible")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
 [node name="Level1Gateway" type="Area3D" unique_id=846714723]
 script = ExtResource("1_4o2r5")
 
@@ -199,3 +204,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.211242, 0)
 billboard = 1
 text = "LOCKED!"
 font = ExtResource("4_insyd")
+
+[node name="PlayersRequiredLabel3D" type="Label3D" parent="." unique_id=483853682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5091808, -0.02007711)
+billboard = 1
+text = "0/1"
+font = ExtResource("4_insyd")
+font_size = 40
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=946222727]
+replication_config = SubResource("SceneReplicationConfig_insyd")
