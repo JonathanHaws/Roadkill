@@ -22,10 +22,10 @@ func _process(_delta: float) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func play_player_state_animation(animation_name: String) -> void:
-	var player_anim_player: AnimationPlayer = get_tree().get_first_node_in_group("player_anim_player")
-	if player_anim_player == null: return
-
-	player_anim_player.play(animation_name)
+	for player_anim_player in get_tree().get_nodes_in_group("player_anim_player"):
+		if player_anim_player.get_multiplayer_authority() != multiplayer.get_unique_id(): continue
+		player_anim_player.play(animation_name)
+		return
 
 func _on_exit_button_pressed() -> void:
 	active = false
@@ -34,18 +34,30 @@ func _on_exit_button_pressed() -> void:
 	animation_player.play(animation_exit_name, 0)
 
 func _on_body_entered(body: Node3D) -> void:
-	if body.is_in_group("player_body"):
-		active = true
-		body.set_player_transform($PlayerSpot.global_transform)
-		play_player_state_animation(player_state_enter_animation)
-		animation_player.play(animation_enter_name, 0)
+	if not body.is_in_group("player_body"): return
+	if body.get_multiplayer_authority() != multiplayer.get_unique_id(): return
+	
+	active = true
+	body.set_player_transform($PlayerSpot.global_transform)
+	play_player_state_animation(player_state_enter_animation)
+	animation_player.play(animation_enter_name, 0)
+
+func restore_player_camera() -> void:
+	for player in get_tree().get_nodes_in_group("player_body"):
+		if player.get_multiplayer_authority() != multiplayer.get_unique_id(): continue
+		player.activate_camera()
+		return
 
 func _on_previous_hat_pressed() -> void:
-	var player = get_tree().get_first_node_in_group("player_body")
-	if player == null or not player.has_method("get_hat") or not player.has_method("set_hat"): return
-	player.set_hat(player.get_hat(-1))
+	for player in get_tree().get_nodes_in_group("player_body"):
+		if player.get_multiplayer_authority() != multiplayer.get_unique_id(): continue
+		if not player.has_method("get_hat") or not player.has_method("set_hat"): return
+		player.set_hat(player.get_hat(-1))
+		return
 
 func _on_next_hat_pressed() -> void:
-	var player = get_tree().get_first_node_in_group("player_body")
-	if player == null or not player.has_method("get_hat") or not player.has_method("set_hat"): return
-	player.set_hat(player.get_hat(1))
+	for player in get_tree().get_nodes_in_group("player_body"):
+		if player.get_multiplayer_authority() != multiplayer.get_unique_id(): continue
+		if not player.has_method("get_hat") or not player.has_method("set_hat"): return
+		player.set_hat(player.get_hat(1))
+		return
