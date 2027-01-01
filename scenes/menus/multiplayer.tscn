@@ -29,6 +29,13 @@ player_scene = ExtResource("2_kvkvu")
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 
+[node name="LineEdit" type="LineEdit" parent="Offline" unique_id=841880249]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+placeholder_text = "Name"
+alignment = 1
+
 [node name="Host" type="HBoxContainer" parent="Offline" unique_id=224732680]
 layout_mode = 2
 alignment = 2

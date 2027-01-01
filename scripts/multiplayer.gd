@@ -102,7 +102,8 @@ func update_player_slots() -> void:
 		var authority: int = player.get_multiplayer_authority()
 		var is_local: bool = authority == multiplayer.get_unique_id()
 
-		label.text = str(player.name)
+		label.text = "Player " + str(index + 1)
+		# label.text = str(player.name) # Display multiplayer ID instead
 		slot.modulate.a = 1.0
 
 		role.text = ("▶ " if is_local else "") + ("HOST " if authority == 1 else "CLIENT ")
