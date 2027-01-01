@@ -35,13 +35,11 @@ func join() -> void:
 		join_lan()
 
 func host_steam() -> void:
-	
-	print("Steam running: ", Steam.isSteamRunning())
-	
+	#print("Steam running: ", Steam.isSteamRunning())
 	var peer := SteamMultiplayerPeer.new()
 	var result = peer.create_host(0)
 	if result != OK:
-		push_error("Failed to create Steam host.")
+		print("Failed to create Steam host peer. Error: ", result)
 		return
 
 	multiplayer.multiplayer_peer = peer
@@ -52,7 +50,7 @@ func host_steam() -> void:
 			push_error("Failed to create Steam lobby.")
 			return
 
-		server_id_label.text = str(lobby_id)
+		server_id_label.text = str(Steam.getSteamID())
 		#print("Successfully hosting Steam lobby: ", lobby_id)
 		
 		offline_ui.visible = false
@@ -71,7 +69,6 @@ func host_steam() -> void:
 		)
 		
 	)
-
 func host_lan() -> void:
 	var peer := ENetMultiplayerPeer.new()
 	if peer.create_server(PORT, MAX_CLIENTS) != OK:
@@ -109,14 +106,28 @@ func join_lan() -> void:
 	multiplayer.connection_failed.connect(leave_server)
 	multiplayer.server_disconnected.connect(leave_server)
 func join_steam(lobby_id: int) -> void:
+	print(lobby_id)
 	var peer := SteamMultiplayerPeer.new()
 	var result = peer.create_client(lobby_id)
+
 	if result != OK:
-		push_error("Failed to join Steam lobby.")
+		print("Failed to join Steam lobby. Error: ", result)
 		return
+
 	multiplayer.multiplayer_peer = peer
-	offline_ui.visible = false
-	online_ui.visible = true
+
+	multiplayer.connected_to_server.connect(func():
+		print("Connected to Steam host!")
+		offline_ui.visible = false
+		online_ui.visible = true
+	, CONNECT_ONE_SHOT)
+
+	multiplayer.connection_failed.connect(func():
+		push_error("Steam connection failed.")
+		leave_server()
+	, CONNECT_ONE_SHOT)
+
+	multiplayer.server_disconnected.connect(leave_server, CONNECT_ONE_SHOT)
 
 	multiplayer.peer_connected.connect(func(id):
 		spawn_player(id)
