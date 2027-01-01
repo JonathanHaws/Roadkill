@@ -27,6 +27,11 @@ server_id_label = NodePath("Online/ServerId")
 player_slots = [NodePath("Online/Slot"), NodePath("Online/Slot2"), NodePath("Online/Slot3"), NodePath("Online/Slot4"), NodePath("Online/Slot5"), NodePath("Online/Slot6")]
 player_scene = ExtResource("2_kvkvu")
 
+[node name="Label" type="Label" parent="." unique_id=1208573148]
+layout_mode = 2
+text = "MULTIPLAYER"
+horizontal_alignment = 2
+
 [node name="Offline" type="VBoxContainer" parent="." unique_id=1381067813]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2

@@ -129,10 +129,6 @@ func join_steam(lobby_id: int) -> void:
 
 	multiplayer.server_disconnected.connect(leave_server, CONNECT_ONE_SHOT)
 
-	multiplayer.peer_connected.connect(func(id):
-		spawn_player(id)
-	)
-
 	multiplayer.peer_disconnected.connect(func(id):
 		var spawner = get_tree().get_first_node_in_group(player_spawner_group)
 		var player = spawner.get_node_or_null(str(id))
@@ -168,7 +164,6 @@ func leave_server() -> void:
 		spawn_player(1)
 	offline_ui.visible = true
 	online_ui.visible = false
-
 func update_player_slots() -> void:
 	var spawner: Node = get_tree().get_first_node_in_group(player_spawner_group)
 	if spawner == null: return
