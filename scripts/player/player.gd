@@ -101,16 +101,16 @@ func activate_camera() -> void:
 
 func _enter_tree():
 	set_multiplayer_authority(int(str(name)))
-
-	if is_multiplayer_authority():
-		$FadeInUI.visible = true
-		activate_camera()
-	else:
-		$FadeInUI.visible = false
+	if get_multiplayer_authority() == multiplayer.get_unique_id(): activate_camera()
 
 func _physics_process(delta: float) -> void:
 	
+	
+	if get_multiplayer_authority() == multiplayer.get_unique_id(): $FadeInUI.visible = true
+	else: $FadeInUI.visible = false
+	
 	if not is_multiplayer_authority(): return
+
 
 	#print(current_level)
 	if $AnimationPlayer.current_animation in ["fire"]: return
