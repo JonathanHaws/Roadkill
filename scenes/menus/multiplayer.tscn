@@ -60,6 +60,32 @@ placeholder_text = "127.0.0.1"
 layout_mode = 2
 text = "Join"
 
+[node name="HostOption" type="VBoxContainer" parent="." unique_id=734191786]
+visible = false
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Host" type="HBoxContainer" parent="HostOption" unique_id=708013047]
+layout_mode = 2
+alignment = 2
+
+[node name="OptionButton" type="OptionButton" parent="HostOption/Host" unique_id=1774290500]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "LAN"
+popup/item_0/id = 1
+popup/item_1/text = "Steam"
+popup/item_1/id = 0
+
+[node name="Button" type="Button" parent="HostOption/Host" unique_id=1064788686]
+layout_mode = 2
+text = "Host"
+
+[node name="Back" type="Button" parent="HostOption/Host" unique_id=1841009758]
+layout_mode = 2
+text = "Back"
+
 [node name="Online" type="VBoxContainer" parent="." unique_id=1022448848]
 layout_mode = 2
 

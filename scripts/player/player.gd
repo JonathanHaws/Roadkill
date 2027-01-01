@@ -5,7 +5,7 @@ extends CharacterBody3D
 @export var acceleration: float = 40.0
 @export var friction: float = 5.0
 @export var jump_velocity: float = 4.5
-@export var current_level: String = "hub"
+@export var spawn_point: String = "hub"
 @export var hats: Array[Node3D] = []
 var falling_time: float = 0.0
 
@@ -73,7 +73,7 @@ func teleport_player_to_spawn_group(group: String = "hub") -> void:
 	if spawn == null: return
 
 	set_player_transform(spawn.global_transform)
-	current_level = group
+	spawn_point = group
 	
 	#print("teleporting ", name, " to ", spawn.name, " in group ", group)
 	
@@ -111,8 +111,6 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_multiplayer_authority(): return
 
-
-	#print(current_level)
 	if $AnimationPlayer.current_animation in ["fire"]: return
 	
 	var camera: Camera3D = get_viewport().get_camera_3d()

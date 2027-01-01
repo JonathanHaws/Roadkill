@@ -1,11 +1,11 @@
 extends Area3D
 @export var GROUP: String = "England"
-@export var ANIMATION: String = "activate"
 @export var PREREQUISITE_KEY: String = ""
-@export var PLAYER_SPAWNER_GROUP: String = "player_spawner"
 @export_multiline var LABEL_TEXT: String = "Level 1\nEngland"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var label: Label = $ColorRect/Label
+@onready var ANIMATION: String = "activate"
+@onready var PLAYER_SPAWNER_GROUP: String = "player_spawner"
 var players_inside: int = 0
 var player: Node3D
 
@@ -20,14 +20,8 @@ func _ready() -> void:
 	
 func spawn_level() -> void:
 	if multiplayer.is_server(): 
-		for node in get_tree().get_nodes_in_group("level"):
-			node.queue_free()
-		
 		for level in get_tree().get_nodes_in_group(GROUP):	
 			if level.has_method("spawn"): level.spawn()
-	
-	for spawned_player: Node3D in get_tree().get_first_node_in_group(PLAYER_SPAWNER_GROUP).get_children():
-		if spawned_player.is_in_group("player_body"): spawned_player.teleport_player_to_spawn_group(GROUP)
 
 func _on_save_data_updated():
 	if PREREQUISITE_KEY.is_empty():
