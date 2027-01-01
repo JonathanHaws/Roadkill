@@ -313,10 +313,6 @@ func _on_window_size_changed() -> void:
 		)
 	_window_save_timer.start(_window_save_time) 
 
-func load_graphics_settings() -> void:
-	set_window_mode(load_setting("display", "window_mode", 1))
-	load_window_transform()
-	load_resolution()
 #endregion
 
 #region Graphics
@@ -648,7 +644,9 @@ func _ready() -> void:
 	
 	get_window().size_changed.connect(_on_window_size_changed)
 	load_audio_settings()
-	#load_graphics_settings()
+	#set_window_mode(load_setting("display", "window_mode", 1))
+	#load_window_transform()
+	load_resolution()
 	load_controls_settings()
 	load_ui_settings()
 	load_fps_limit()

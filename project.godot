@@ -34,6 +34,10 @@ window/size/viewport_height=600
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godotsteam/plugin.cfg")
+
 [filesystem]
 
 import/blender/enabled=false
@@ -94,3 +98,8 @@ environment/ssao/quality=4
 environment/ssao/half_size=false
 environment/ssao/adaptive_target=1.0
 environment/ssao/blur_passes=6
+
+[steam]
+
+initialization/app_data/app_id=6031280
+initialization/processes/initialize_on_startup=true

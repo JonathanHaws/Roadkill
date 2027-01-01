@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://i5aqayighxtr" path="res://scripts/multiplayer.gd" id="1_rtqs1"]
 [ext_resource type="PackedScene" uid="uid://yqe8ex01l3at" path="res://scenes/player.tscn" id="2_kvkvu"]
 
-[node name="Multiplayer" type="VBoxContainer" unique_id=469462268 node_paths=PackedStringArray("offline_ui", "online_ui", "host_button", "join_button", "leave_button", "ip_input", "player_slots")]
+[node name="Multiplayer" type="VBoxContainer" unique_id=469462268 node_paths=PackedStringArray("offline_ui", "online_ui", "host_button", "hosting_option", "join_button", "leave_button", "ip_input", "server_id_label", "player_slots")]
 custom_minimum_size = Vector2(4.41, 0)
 anchors_preset = 1
 anchor_left = 1.0
@@ -19,39 +19,17 @@ script = ExtResource("1_rtqs1")
 offline_ui = NodePath("Offline")
 online_ui = NodePath("Online")
 host_button = NodePath("Offline/Host/Button")
+hosting_option = NodePath("Offline/Host/HostingOption")
 join_button = NodePath("Offline/Join/Button")
 leave_button = NodePath("Online/Leave")
 ip_input = NodePath("Offline/Join/LineEdit")
+server_id_label = NodePath("Online/ServerId")
 player_slots = [NodePath("Online/Slot"), NodePath("Online/Slot2"), NodePath("Online/Slot3"), NodePath("Online/Slot4"), NodePath("Online/Slot5"), NodePath("Online/Slot6")]
 player_scene = ExtResource("2_kvkvu")
 
 [node name="Offline" type="VBoxContainer" parent="." unique_id=1381067813]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
-
-[node name="LineEdit" type="LineEdit" parent="Offline" unique_id=841880249]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 8
-placeholder_text = "Name"
-alignment = 1
-
-[node name="Host" type="HBoxContainer" parent="Offline" unique_id=224732680]
-layout_mode = 2
-alignment = 2
-
-[node name="OptionButton" type="OptionButton" parent="Offline/Host" unique_id=980157929]
-layout_mode = 2
-selected = 0
-item_count = 2
-popup/item_0/text = "LAN"
-popup/item_0/id = 1
-popup/item_1/text = "Steam"
-popup/item_1/id = 0
-
-[node name="Button" type="Button" parent="Offline/Host" unique_id=1764129720]
-layout_mode = 2
-text = "Host"
 
 [node name="Join" type="HBoxContainer" parent="Offline" unique_id=729564759]
 layout_mode = 2
@@ -60,12 +38,30 @@ alignment = 2
 [node name="LineEdit" type="LineEdit" parent="Offline/Join" unique_id=1940497772]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
+size_flags_horizontal = 3
 text = "127.0.0.1"
 placeholder_text = "127.0.0.1"
 
 [node name="Button" type="Button" parent="Offline/Join" unique_id=1853155943]
 layout_mode = 2
 text = "Join"
+
+[node name="Host" type="HBoxContainer" parent="Offline" unique_id=224732680]
+layout_mode = 2
+alignment = 2
+
+[node name="HostingOption" type="OptionButton" parent="Offline/Host" unique_id=980157929]
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "Steam"
+popup/item_0/id = 0
+popup/item_1/text = "LAN"
+popup/item_1/id = 1
+
+[node name="Button" type="Button" parent="Offline/Host" unique_id=1764129720]
+layout_mode = 2
+text = "Host"
 
 [node name="HostOption" type="VBoxContainer" parent="." unique_id=734191786]
 visible = false
@@ -95,6 +91,13 @@ text = "Back"
 
 [node name="Online" type="VBoxContainer" parent="." unique_id=1022448848]
 layout_mode = 2
+
+[node name="ServerId" type="LineEdit" parent="Online" unique_id=648726135]
+layout_mode = 2
+text = "Lobby"
+placeholder_text = "Name"
+alignment = 2
+editable = false
 
 [node name="Leave" type="Button" parent="Online" unique_id=1798594704]
 layout_mode = 2

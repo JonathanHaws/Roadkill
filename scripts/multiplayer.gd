@@ -1,20 +1,21 @@
 extends VBoxContainer
+const MAX_CLIENTS: int = 6
+const PORT: int = 7777
 
 @export_group("Menu")
 @export var offline_ui: Control
 @export var online_ui: Control
 @export var host_button: Button
+@export var hosting_option: OptionButton # [0 - steam, 1 - lan]
 @export var join_button: Button
 @export var leave_button: Button
 @export var ip_input: LineEdit
+@export var server_id_label: LineEdit
 @export var player_slots: Array[Node] = []
 
 @export_group("Player ")
 @export var player_scene: PackedScene
 @export var player_spawner_group: String = "player_spawner"
-
-const MAX_CLIENTS: int = 3
-const PORT: int = 7777
 
 func spawn_player(id: int) -> void:
 	var spawner = get_tree().get_first_node_in_group(player_spawner_group)
@@ -22,9 +23,96 @@ func spawn_player(id: int) -> void:
 	player.name = str(id)
 	spawner.add_child(player)
 
-func host_server() -> void:
+func host() -> void:
+	if hosting_option.selected == 0: 
+		host_steam()
+	else: 
+		host_lan()
+func join() -> void:
+	if hosting_option.selected == 0:
+		join_steam(ip_input.text.strip_edges().to_int())
+	else:
+		join_lan()
+
+func host_steam() -> void:
+	
+	print("Steam running: ", Steam.isSteamRunning())
+	
+	var peer := SteamMultiplayerPeer.new()
+	var result = peer.create_host(0)
+	if result != OK:
+		push_error("Failed to create Steam host.")
+		return
+
+	multiplayer.multiplayer_peer = peer
+	
+	Steam.createLobby(Steam.LOBBY_TYPE_FRIENDS_ONLY, MAX_CLIENTS)
+	Steam.lobby_created.connect(func(connect_result: int, lobby_id: int):
+		if connect_result != Steam.RESULT_OK:
+			push_error("Failed to create Steam lobby.")
+			return
+
+		server_id_label.text = str(lobby_id)
+		#print("Successfully hosting Steam lobby: ", lobby_id)
+		
+		offline_ui.visible = false
+		online_ui.visible = true
+
+		multiplayer.peer_connected.connect(func(id):
+			spawn_player(id)
+		)
+
+		multiplayer.peer_disconnected.connect(func(id):
+			var spawner = get_tree().get_first_node_in_group(player_spawner_group)
+			var player = spawner.get_node_or_null(str(id))
+			if player:
+				spawner.remove_child(player)
+				player.queue_free()
+		)
+		
+	)
+
+func host_lan() -> void:
 	var peer := ENetMultiplayerPeer.new()
 	if peer.create_server(PORT, MAX_CLIENTS) != OK:
+		return
+	multiplayer.multiplayer_peer = peer
+	#print("Successfully hosting LAN on port: ", PORT)
+	server_id_label.text = str(PORT)
+	
+	offline_ui.visible = false
+	online_ui.visible = true
+
+	multiplayer.peer_connected.connect(func(id):
+		spawn_player(id)
+	)
+	multiplayer.peer_disconnected.connect(func(id):
+		var spawner = get_tree().get_first_node_in_group(player_spawner_group)
+		var player = spawner.get_node_or_null(str(id))
+		if player:
+			spawner.remove_child(player)
+			player.queue_free()
+	)
+	
+func join_lan() -> void:
+	
+	var peer := ENetMultiplayerPeer.new()
+	if peer.create_client(ip_input.text.strip_edges(), PORT) != OK:
+		return
+	multiplayer.multiplayer_peer = peer
+
+	multiplayer.connected_to_server.connect(func():
+		offline_ui.visible = false
+		online_ui.visible = true
+	)
+	
+	multiplayer.connection_failed.connect(leave_server)
+	multiplayer.server_disconnected.connect(leave_server)
+func join_steam(lobby_id: int) -> void:
+	var peer := SteamMultiplayerPeer.new()
+	var result = peer.create_client(lobby_id)
+	if result != OK:
+		push_error("Failed to join Steam lobby.")
 		return
 	multiplayer.multiplayer_peer = peer
 	offline_ui.visible = false
@@ -41,20 +129,7 @@ func host_server() -> void:
 			spawner.remove_child(player)
 			player.queue_free()
 	)
-func join_server() -> void:
-	
-	var peer := ENetMultiplayerPeer.new()
-	if peer.create_client(ip_input.text.strip_edges(), PORT) != OK:
-		return
-	multiplayer.multiplayer_peer = peer
 
-	multiplayer.connected_to_server.connect(func():
-		offline_ui.visible = false
-		online_ui.visible = true
-	)
-	
-	multiplayer.connection_failed.connect(leave_server)
-	multiplayer.server_disconnected.connect(leave_server)
 func leave_server() -> void:
 
 	for connection in multiplayer.peer_connected.get_connections():
@@ -112,13 +187,14 @@ func update_player_slots() -> void:
 
 func _ready() -> void:
 	spawn_player(multiplayer.get_unique_id())
-	host_button.pressed.connect(host_server)
-	join_button.pressed.connect(join_server)
+	host_button.pressed.connect(host)
+	join_button.pressed.connect(join)
 	leave_button.pressed.connect(leave_server)
 	offline_ui.visible = true
 	online_ui.visible = false
 
 func _process(_delta: float) -> void:
+	Steam.run_callbacks()
 	update_player_slots()
 	
 	#var spawner = get_tree().get_first_node_in_group(player_spawner_group)

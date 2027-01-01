@@ -108,8 +108,8 @@ func _ready() -> void:
 	#print(game_file_name)
 	
 	# For testing
-	#Save.data.clear()
-	#Save.save_game()
+	Save.data.clear()
+	Save.save_game()
 
 	Save.data["Sheisty"] = true
 	Save.data["Antartica"] = true
