@@ -22,7 +22,7 @@ host_button = NodePath("Offline/Host/Button")
 join_button = NodePath("Offline/Join/Button")
 leave_button = NodePath("Online/Leave")
 ip_input = NodePath("Offline/Join/LineEdit")
-player_slots = [NodePath("Online/Slot"), NodePath("Online/Slot2"), NodePath("Online/Slot3")]
+player_slots = [NodePath("Online/Slot"), NodePath("Online/Slot2"), NodePath("Online/Slot3"), NodePath("Online/Slot4"), NodePath("Online/Slot5"), NodePath("Online/Slot6")]
 player_scene = ExtResource("2_kvkvu")
 
 [node name="Offline" type="VBoxContainer" parent="." unique_id=1381067813]
@@ -62,6 +62,11 @@ text = "Join"
 
 [node name="Online" type="VBoxContainer" parent="." unique_id=1022448848]
 layout_mode = 2
+
+[node name="Leave" type="Button" parent="Online" unique_id=1798594704]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Leave"
 
 [node name="Slot" type="HBoxContainer" parent="Online" unique_id=289562661]
 layout_mode = 2
@@ -114,7 +119,53 @@ visible = false
 layout_mode = 2
 text = "+"
 
-[node name="Leave" type="Button" parent="Online" unique_id=1798594704]
+[node name="Slot4" type="HBoxContainer" parent="Online" unique_id=1138143922]
 layout_mode = 2
-size_flags_horizontal = 8
-text = "Leave"
+alignment = 2
+
+[node name="Role" type="Label" parent="Online/Slot4" unique_id=1338979785]
+layout_mode = 2
+text = "Empty"
+
+[node name="Name" type="Label" parent="Online/Slot4" unique_id=1828367354]
+layout_mode = 2
+text = "Empty"
+
+[node name="Button" type="Button" parent="Online/Slot4" unique_id=385105715]
+visible = false
+layout_mode = 2
+text = "+"
+
+[node name="Slot5" type="HBoxContainer" parent="Online" unique_id=1711501931]
+layout_mode = 2
+alignment = 2
+
+[node name="Role" type="Label" parent="Online/Slot5" unique_id=815826001]
+layout_mode = 2
+text = "Empty"
+
+[node name="Name" type="Label" parent="Online/Slot5" unique_id=1804708035]
+layout_mode = 2
+text = "Empty"
+
+[node name="Button" type="Button" parent="Online/Slot5" unique_id=312884790]
+visible = false
+layout_mode = 2
+text = "+"
+
+[node name="Slot6" type="HBoxContainer" parent="Online" unique_id=45644054]
+layout_mode = 2
+alignment = 2
+
+[node name="Role" type="Label" parent="Online/Slot6" unique_id=882011530]
+layout_mode = 2
+text = "Empty"
+
+[node name="Name" type="Label" parent="Online/Slot6" unique_id=366913055]
+layout_mode = 2
+text = "Empty"
+
+[node name="Button" type="Button" parent="Online/Slot6" unique_id=1863645849]
+visible = false
+layout_mode = 2
+text = "+"

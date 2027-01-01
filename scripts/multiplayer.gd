@@ -30,7 +30,10 @@ func host_server() -> void:
 	offline_ui.visible = false
 	online_ui.visible = true
 
-	multiplayer.peer_connected.connect(func(id): spawn_player(id))
+	multiplayer.peer_connected.connect(func(id):
+		spawn_player(id)
+	)
+
 	multiplayer.peer_disconnected.connect(func(id):
 		var spawner = get_tree().get_first_node_in_group(player_spawner_group)
 		var player = spawner.get_node_or_null(str(id))
@@ -38,8 +41,8 @@ func host_server() -> void:
 			spawner.remove_child(player)
 			player.queue_free()
 	)
-
 func join_server() -> void:
+	
 	var peer := ENetMultiplayerPeer.new()
 	if peer.create_client(ip_input.text.strip_edges(), PORT) != OK:
 		return
@@ -49,10 +52,22 @@ func join_server() -> void:
 		offline_ui.visible = false
 		online_ui.visible = true
 	)
+	
 	multiplayer.connection_failed.connect(leave_server)
 	multiplayer.server_disconnected.connect(leave_server)
-
 func leave_server() -> void:
+
+	for connection in multiplayer.peer_connected.get_connections():
+		multiplayer.peer_connected.disconnect(connection.callable)
+	for connection in multiplayer.peer_disconnected.get_connections():
+		multiplayer.peer_disconnected.disconnect(connection.callable)
+	for connection in multiplayer.connected_to_server.get_connections():
+		multiplayer.connected_to_server.disconnect(connection.callable)
+	for connection in multiplayer.connection_failed.get_connections():
+		multiplayer.connection_failed.disconnect(connection.callable)
+	for connection in multiplayer.server_disconnected.get_connections():
+		multiplayer.server_disconnected.disconnect(connection.callable)
+	
 	var was_server = multiplayer.is_server()
 	multiplayer.multiplayer_peer.close()
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
@@ -63,15 +78,10 @@ func leave_server() -> void:
 		spawner.remove_child(player)
 		player.queue_free()
 
-	if not was_server: 	spawn_player(1)
+	if spawner.get_child_count() < 1:
+		spawn_player(1)
 	offline_ui.visible = true
 	online_ui.visible = false
-
-func _on_peer_disconnected(id: int) -> void:
-	var spawner = get_tree().get_first_node_in_group(player_spawner_group)
-	var player = spawner.get_node_or_null(str(id))
-	if player:
-		player.queue_free()
 
 func update_player_slots() -> void:
 	var spawner: Node = get_tree().get_first_node_in_group(player_spawner_group)
@@ -109,3 +119,10 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	update_player_slots()
+	
+	#var spawner = get_tree().get_first_node_in_group(player_spawner_group)
+	#if spawner == null: return
+	#var players: Array[String] = []
+	#for player in spawner.get_children():
+		#players.append(str(player.name))
+	#print("Players: ", ", ".join(players))
