@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ca5651pikyv37"]
 
+[ext_resource type="AudioStream" uid="uid://bdkwelvcbewbw" path="res://audio/sfx/wind.ogg" id="1_uwbj1"]
 [ext_resource type="PackedScene" uid="uid://ba5ny306y4gbj" path="res://models/forest.glb" id="1_xijx7"]
 [ext_resource type="PackedScene" uid="uid://dp5nqqt0ftjlc" path="res://scenes/menus/pause.tscn" id="2_bgcxa"]
+[ext_resource type="AudioStream" uid="uid://fymt4g5qnwwg" path="res://audio/music/deer.ogg" id="2_i1j6r"]
 [ext_resource type="PackedScene" uid="uid://c1q0rg588nhe" path="res://scenes/levels/france.tscn" id="4_di0nb"]
 [ext_resource type="PackedScene" uid="uid://321rquhnblv3" path="res://scenes/levels/russia.tscn" id="4_ercsu"]
 [ext_resource type="PackedScene" uid="uid://ca78io7ixncp5" path="res://scenes/levels/america.tscn" id="4_pyn53"]
@@ -62,6 +64,22 @@ adjustment_contrast = 0.75
 adjustment_color_correction = SubResource("CurveTexture_7115g")
 
 [node name="Node3D" type="Node3D" unique_id=1117837356]
+
+[node name="Node" type="Node" parent="." unique_id=182145561]
+
+[node name="Wind" type="AudioStreamPlayer" parent="Node" unique_id=591075665]
+process_mode = 3
+stream = ExtResource("1_uwbj1")
+volume_db = -10.0
+autoplay = true
+bus = &"SFX"
+
+[node name="Music" type="AudioStreamPlayer" parent="Node" unique_id=1179638176]
+process_mode = 3
+stream = ExtResource("2_i1j6r")
+volume_db = -15.0
+autoplay = true
+bus = &"Music"
 
 [node name="Pause" parent="." unique_id=1963634754 instance=ExtResource("2_bgcxa")]
 visible = false
