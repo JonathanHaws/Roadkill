@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bv25p8fhihqwv" path="res://scenes/levels/japan.tscn" id="5_j3csf"]
 [ext_resource type="Script" uid="uid://1yh3cqw73njb" path="res://scripts/components/scene_spawner.gd" id="5_sek5r"]
 [ext_resource type="ArrayMesh" uid="uid://5j858wnmv3n3" path="res://models/hats/america.tres" id="11_cf55d"]
+[ext_resource type="PackedScene" uid="uid://df2luwxq7vpcr" path="res://scenes/levels/last_buck_standing.tscn" id="11_i1j6r"]
 [ext_resource type="ArrayMesh" uid="uid://bpa87k2l1o36d" path="res://models/hats/france.tres" id="12_di0nb"]
 [ext_resource type="PackedScene" uid="uid://berupidwk3wyv" path="res://scenes/gateway.tscn" id="13_dabdc"]
 [ext_resource type="ArrayMesh" uid="uid://bsllqen1akohv" path="res://models/hats/japan.tres" id="14_di0nb"]
@@ -132,6 +133,11 @@ transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -
 script = ExtResource("5_sek5r")
 scenes = Array[PackedScene]([ExtResource("5_j3csf")])
 
+[node name="LastBuckStanding" type="Node3D" parent="ActiveLevels" unique_id=1030107302 groups=["japan", "last_buck_standing"]]
+transform = Transform3D(-8.742277e-08, 0, -0.99999994, 0, 1, 0, 0.99999994, 0, -8.742277e-08, 0, 0, 0)
+script = ExtResource("5_sek5r")
+scenes = Array[PackedScene]([ExtResource("11_i1j6r")])
+
 [node name="Gateways" type="Node3D" parent="." unique_id=824127061]
 transform = Transform3D(0.3312959, 0, 0.9435269, 0, 1, 0, -0.9435269, 0, 0.3312959, -7.0294333, 0, 139.14713)
 
@@ -186,6 +192,11 @@ Japan"
 [node name="Japan" type="MeshInstance3D" parent="Gateways/JapanGateway" unique_id=474442333]
 transform = Transform3D(0.1746732, 0, 4.496609, 0, 4.5, 0, -4.496609, 0, 0.1746732, -0.053429604, 2.3676453, -0.044281006)
 mesh = ExtResource("14_di0nb")
+
+[node name="LastBuckStandingGateway" parent="Gateways" unique_id=404332754 instance=ExtResource("13_dabdc")]
+transform = Transform3D(-0.011452973, 0, 0.9999344, 0, 1, 0, -0.9999344, 0, -0.011452973, -1.8827224, 0, -7.6047983)
+GROUP = "last_buck_standing"
+LABEL_TEXT = "Last Buck Standing..."
 
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=87040803]
 _spawnable_scenes = PackedStringArray("uid://yqe8ex01l3at")
