@@ -187,7 +187,6 @@ func join_lan(address: String) -> void:
 
 	multiplayer.connection_failed.connect(leave_server, CONNECT_ONE_SHOT)
 	multiplayer.server_disconnected.connect(leave_server, CONNECT_ONE_SHOT)
-	
 func join_steam(lobby_id: int) -> void:
 	print(lobby_id)
 	var peer := SteamMultiplayerPeer.new()

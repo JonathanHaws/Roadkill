@@ -36,7 +36,6 @@ leave_button = NodePath("Online/Leave")
 server_id_label = NodePath("Online/ServerId")
 player_slots = [NodePath("Online/Slot"), NodePath("Online/Slot2"), NodePath("Online/Slot3"), NodePath("Online/Slot4"), NodePath("Online/Slot5"), NodePath("Online/Slot6")]
 player_scene = ExtResource("2_kvkvu")
-player_spawner_group = null
 
 [node name="MenuHoverTransform" type="Node" parent="." unique_id=1951273344]
 script = ExtResource("3_bwisl")
